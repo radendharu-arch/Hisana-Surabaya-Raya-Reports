@@ -179,13 +179,31 @@
 
   .rail{
     display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns:1fr;
     gap:26px;
   }
-  @media (min-width:860px){
-    .rail > a:nth-child(2){ transform:translateY(16px); }
-    .rail > a:nth-child(4){ transform:translateY(-10px); }
+  @media (min-width:600px){ .rail{ grid-template-columns:repeat(2, 1fr); } }
+  @media (min-width:960px){
+    .rail{ grid-template-columns:repeat(3, 1fr); }
+    .rail > a:nth-child(3n+2){ transform:translateY(16px); }
   }
+  .rail > a[hidden]{ display:none; }
+
+  /* ringkasan + filter jadwal */
+  .overview{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 24px; margin:-18px 0 34px; }
+  .overview-text{ font-family:'Space Mono', monospace; font-size:.72rem; letter-spacing:.03em; color:var(--ash); line-height:1.7; }
+  .overview-text b{ color:var(--paper); font-weight:700; }
+  .overview-text .late{ color:var(--gold); font-weight:700; }
+  .filters{ display:flex; flex-wrap:wrap; gap:8px; }
+  .filters button{
+    font-family:'Space Mono', monospace; font-size:.68rem; letter-spacing:.04em;
+    padding:7px 14px; border-radius:999px; cursor:pointer;
+    background:transparent; color:var(--ash); border:1px solid var(--line);
+    transition:background .2s, color .2s, border-color .2s;
+  }
+  .filters button:hover{ border-color:var(--ash-dim); color:var(--paper); }
+  .filters button[aria-pressed="true"]{ background:var(--paper); color:var(--ink); border-color:var(--paper); font-weight:700; }
+  .filters button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
 
   /* ---------------- TICKET CARD ---------------- */
   .ticket{
@@ -251,7 +269,15 @@
     padding:4px 9px; border:1px solid var(--line-dark); border-radius:4px; color:var(--ink); opacity:.62;
   }
 
-  .ticket-tags span.freq{ opacity:1; color:var(--card-accent); border-color:var(--card-accent); font-weight:700; background:rgba(36,26,18,.04); }
+  .ticket-tags span.freq{ opacity:1; font-weight:700; color:var(--fc); border-color:var(--fc); background:color-mix(in srgb, var(--fc) 9%, transparent); }
+  .ticket-tags span.f-h{ --fc:#C2271A; }
+  .ticket-tags span.f-w{ --fc:#B26A00; }
+  .ticket-tags span.f-m{ --fc:#2F7770; }
+  .ticket-live.ok{ color:#2E8B57; font-weight:700; }
+  .ticket-live.ok::before{ background:#2E8B57; }
+  .ticket-live.late{ color:#B26A00; font-weight:700; }
+  .ticket-live.late::before{ background:#E0A100; animation:pulse-late 1.8s ease-out infinite; }
+  @keyframes pulse-late{ 0%{ box-shadow:0 0 0 0 rgba(224,161,0,.55);} 70%{ box-shadow:0 0 0 6px rgba(224,161,0,0);} 100%{ box-shadow:0 0 0 0 rgba(224,161,0,0);} }
 
   .ticket-foot{
     margin-top:18px; padding-top:13px; border-top:1px dashed var(--line-dark);
@@ -328,9 +354,19 @@
     <span class="rail-count mono">06 Aktif</span>
   </div>
 
+  <div class="overview">
+    <div class="overview-text" id="overview">&ndash;</div>
+    <div class="filters" role="group" aria-label="Filter jadwal update">
+      <button type="button" data-f="all" aria-pressed="true">Semua</button>
+      <button type="button" data-f="h" aria-pressed="false">Harian</button>
+      <button type="button" data-f="w" aria-pressed="false">Mingguan</button>
+      <button type="button" data-f="m" aria-pressed="false">Bulanan</button>
+    </div>
+  </div>
+
   <div class="rail">
 
-    <a href="dashboard_surabaya_raya.html">
+    <a href="dashboard_surabaya_raya.html" data-freq="h">
       <div class="ticket" style="--card-accent:var(--ember);" data-index="0">
         <div class="ticket-accent"></div>
         <div class="ticket-row">
@@ -344,7 +380,7 @@
         <div class="ticket-title">Performance Sales per Kacab</div>
         <div class="ticket-desc">Ranking dan breakdown omset per kepala cabang, top gerai, dan tren bulanan Surabaya Raya.</div>
         <div class="tear"></div>
-        <div class="ticket-tags"><span class="freq">&#8635; Update harian</span><span>Kacab</span><span>Gerai</span></div>
+        <div class="ticket-tags"><span class="freq f-h">&#8635; Update harian</span><span>Kacab</span><span>Gerai</span></div>
         <div class="ticket-foot">
           <span class="ticket-stamp stamp-date">Update &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -352,7 +388,7 @@
       </div>
     </a>
 
-    <a href="REPORT_ONLINE_HISANA_SURABAYA_RAYA.html">
+    <a href="REPORT_ONLINE_HISANA_SURABAYA_RAYA.html" data-freq="m">
       <div class="ticket" style="--card-accent:var(--gold);" data-index="1">
         <div class="ticket-accent"></div>
         <div class="ticket-row">
@@ -366,7 +402,7 @@
         <div class="ticket-title">Report Online Hisana</div>
         <div class="ticket-desc">Analisis penjualan channel online: GrabFood, GoFood, ShopeeFood, dan channel digital lainnya.</div>
         <div class="tear"></div>
-        <div class="ticket-tags"><span class="freq">&#8635; Update bulanan</span><span>GrabFood</span><span>GoFood</span><span>Online</span></div>
+        <div class="ticket-tags"><span class="freq f-m">&#8635; Update bulanan</span><span>GrabFood</span><span>GoFood</span><span>Online</span></div>
         <div class="ticket-foot">
           <span class="ticket-stamp stamp-date">Update &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -374,7 +410,7 @@
       </div>
     </a>
 
-    <a href="Dashboard_Tracking_Sales_Hisana.html">
+    <a href="Dashboard_Tracking_Sales_Hisana.html" data-freq="h">
       <div class="ticket" style="--card-accent:var(--teal);" data-index="2">
         <div class="ticket-accent"></div>
         <div class="ticket-row">
@@ -388,7 +424,7 @@
         <div class="ticket-title">Tracking Sales</div>
         <div class="ticket-desc">Perbandingan tren penjualan multi-tahun, pertumbuhan gerai, dan analisis performa jangka panjang.</div>
         <div class="tear"></div>
-        <div class="ticket-tags"><span class="freq">&#8635; Update harian</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+        <div class="ticket-tags"><span class="freq f-h">&#8635; Update harian</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
         <div class="ticket-foot">
           <span class="ticket-stamp stamp-date">Update &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -396,7 +432,7 @@
       </div>
     </a>
 
-    <a href="dashboard-1.html">
+    <a href="dashboard-1.html" data-freq="m">
       <div class="ticket" style="--card-accent:var(--olive);" data-index="3">
         <div class="ticket-accent"></div>
         <div class="ticket-row">
@@ -410,7 +446,7 @@
         <div class="ticket-title">Rekap PnL Hisana</div>
         <div class="ticket-desc">Rekap laba rugi Hisana Surabaya Raya: pendapatan, biaya operasional, dan margin per periode.</div>
         <div class="tear"></div>
-        <div class="ticket-tags"><span class="freq">&#8635; Update bulanan</span><span>PnL</span><span>Finance</span></div>
+        <div class="ticket-tags"><span class="freq f-m">&#8635; Update bulanan</span><span>PnL</span><span>Finance</span></div>
         <div class="ticket-foot">
           <span class="ticket-stamp stamp-date">Update &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -419,7 +455,7 @@
     </a>
 
 
-    <a href="dashboard_cancel_offline.html">
+    <a href="dashboard_cancel_offline.html" data-freq="w">
       <div class="ticket" style="--card-accent:var(--ember-deep);" data-index="4">
         <div class="ticket-accent"></div>
         <div class="ticket-row">
@@ -433,7 +469,7 @@
         <div class="ticket-title">Cancel Rate &amp; Offline Hours</div>
         <div class="ticket-desc">Cancel rate dan jam offline outlet per platform: ShopeeFood, GrabFood, dan GoFood.</div>
         <div class="tear"></div>
-        <div class="ticket-tags"><span class="freq">&#8635; Update mingguan</span><span>Shopee</span><span>Grab</span><span>GoFood</span></div>
+        <div class="ticket-tags"><span class="freq f-w">&#8635; Update mingguan</span><span>Shopee</span><span>Grab</span><span>GoFood</span></div>
         <div class="ticket-foot">
           <span class="ticket-stamp stamp-date">Update &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -441,7 +477,7 @@
       </div>
     </a>
 
-    <a href="Dashboard_Analisa_Performa_167_Gerai.html">
+    <a href="Dashboard_Analisa_Performa_167_Gerai.html" data-freq="m">
       <div class="ticket" style="--card-accent:var(--teal);" data-index="5">
         <div class="ticket-accent"></div>
         <div class="ticket-row">
@@ -455,7 +491,7 @@
         <div class="ticket-title">Analisa Performa 167 Gerai</div>
         <div class="ticket-desc">Evaluasi &amp; action plan per gerai dan per kacab: tren omzet, COGS, dan profit dari Januari 2026 sampai bulan terakhir. Bisa dipresentasikan atau diunduh PDF.</div>
         <div class="tear"></div>
-        <div class="ticket-tags"><span class="freq">&#8635; Update bulanan</span><span>167 Gerai</span><span>COGS</span><span>Profit</span></div>
+        <div class="ticket-tags"><span class="freq f-m">&#8635; Update bulanan</span><span>167 Gerai</span><span>COGS</span><span>Profit</span></div>
         <div class="ticket-foot">
           <span class="ticket-stamp stamp-date">Update &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -497,28 +533,69 @@
   var dateFmt = new Intl.DateTimeFormat('id-ID', { day:'2-digit', month:'short', year:'numeric' });
   // tanggal "Update" = commit terakhir file laporan di GitHub (otomatis, tidak perlu diisi manual)
   var REPO = 'radendharu-arch/Hisana-Surabaya-Raya-Reports';
-  var rel = new Intl.RelativeTimeFormat('id-ID', { numeric:'auto' });
-  function stampText(iso){
-    var d = new Date(iso), days = Math.round((new Date().setHours(0,0,0,0) - new Date(d).setHours(0,0,0,0)) / 864e5);
-    return 'Update \u00b7 ' + dateFmt.format(d);
-  }
+  var LIMIT = { h:2, w:9, m:35 };           // batas hari sebelum dianggap telat
+  var NAMA  = { h:'harian', w:'mingguan', m:'bulanan' };
+  var cards = [].slice.call(document.querySelectorAll('.rail > a'));
+  var stat = {};                             // file -> iso tanggal update
+  function dayDiff(iso){ return Math.round((new Date().setHours(0,0,0,0) - new Date(iso).setHours(0,0,0,0)) / 864e5); }
   function readCache(){ try{ var c = JSON.parse(localStorage.getItem('hisana_upd')||'null'); return c && Date.now()-c.t < 3*36e5 ? c.v : null; }catch(e){ return null; } }
   function writeCache(v){ try{ localStorage.setItem('hisana_upd', JSON.stringify({t:Date.now(), v:v})); }catch(e){} }
-  var cache = readCache() || {};
-  document.querySelectorAll('.rail > a').forEach(function(a){
-    var el = a.querySelector('.stamp-date'), file = (a.getAttribute('href')||'').split('/').pop();
-    if(!el || !file) return;
-    if(cache[file]){ el.textContent = stampText(cache[file]); return; }
+
+  function renderOverview(){
+    var cnt = { h:0, w:0, m:0 }, late = 0, latest = null;
+    cards.forEach(function(a){
+      var k = a.dataset.freq, file = a.getAttribute('href');
+      if(cnt[k] !== undefined) cnt[k]++;
+      var iso = stat[file];
+      if(iso){
+        if(!latest || iso > latest) latest = iso;
+        if(dayDiff(iso) > LIMIT[k]) late++;
+      }
+    });
+    var t = '<b>' + cards.length + '</b> laporan &middot; <b>' + cnt.h + '</b> harian &middot; <b>' + cnt.w + '</b> mingguan &middot; <b>' + cnt.m + '</b> bulanan';
+    if(latest) t += '<br>Terakhir update <b>' + dateFmt.format(new Date(latest)) + '</b>' + (late ? ' &middot; <span class="late">' + late + ' laporan telat update</span>' : ' &middot; semua sesuai jadwal');
+    document.getElementById('overview').innerHTML = t;
+  }
+  function setStamp(a, iso){
+    var k = a.dataset.freq, el = a.querySelector('.stamp-date'), live = a.querySelector('.ticket-live');
+    if(!iso){ el.textContent = 'Update \u00b7 \u2013'; return; }
+    var d = dayDiff(iso), late = d > LIMIT[k];
+    el.textContent = 'Update \u00b7 ' + dateFmt.format(new Date(iso));
+    el.title = d <= 0 ? 'Diupdate hari ini' : 'Diupdate ' + d + ' hari lalu';
+    live.textContent = late ? 'Telat update' : 'Terbaru';
+    live.className = 'ticket-live ' + (late ? 'late' : 'ok');
+    live.title = 'Jadwal ' + NAMA[k] + ' \u00b7 ' + el.title.toLowerCase();
+  }
+  renderOverview();
+  var cache = readCache() || {}, pending = 0;
+  cards.forEach(function(a){
+    var file = a.getAttribute('href');
+    if(cache[file]){ stat[file] = cache[file]; setStamp(a, cache[file]); return; }
+    pending++;
     fetch('https://api.github.com/repos/' + REPO + '/commits?per_page=1&path=' + encodeURIComponent(file), { headers:{ 'Accept':'application/vnd.github+json' } })
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
       .then(function(j){
         var iso = j && j[0] && j[0].commit && j[0].commit.committer && j[0].commit.committer.date;
         if(!iso) throw 0;
-        cache[file] = iso; writeCache(cache);
-        el.textContent = stampText(iso);
+        stat[file] = cache[file] = iso; writeCache(cache); setStamp(a, iso);
       })
-      .catch(function(){ el.textContent = 'Update \u00b7 \u2013'; });
+      .catch(function(){ setStamp(a, null); })
+      .then(renderOverview);
   });
+  renderOverview();
+
+  // filter jadwal
+  var fbtn = document.querySelectorAll('.filters button');
+  fbtn.forEach(function(b){
+    b.addEventListener('click', function(){
+      fbtn.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var f = b.dataset.f;
+      cards.forEach(function(a){ a.hidden = !(f === 'all' || a.dataset.freq === f); });
+    });
+  });
+  // fallback awal: tanggal kosong sampai data GitHub masuk
+  cards.forEach(function(a){ if(!stat[a.getAttribute('href')]) a.querySelector('.stamp-date').textContent = 'Update \u00b7 \u2026'; });
+
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // barcode decorative bars

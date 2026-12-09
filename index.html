@@ -251,6 +251,8 @@
     padding:4px 9px; border:1px solid var(--line-dark); border-radius:4px; color:var(--ink); opacity:.62;
   }
 
+  .ticket-tags span.freq{ opacity:1; color:var(--card-accent); border-color:var(--card-accent); font-weight:700; background:rgba(36,26,18,.04); }
+
   .ticket-foot{
     margin-top:18px; padding-top:13px; border-top:1px dashed var(--line-dark);
     display:flex; align-items:center; justify-content:space-between; gap:10px;
@@ -312,7 +314,7 @@
 
   <span class="hero-eyebrow mono">Tiket No. 2026 &middot; Laporan Sales</span>
   <h1>Pusat Laporan<span class="accent">Surabaya Raya</span></h1>
-  <p>Semua dashboard penjualan Hisana dalam satu rak. Klik tiketnya, laporan kebuka di tab baru &mdash; datanya sinkron tiap kali dibuka.</p>
+  <p>Semua dashboard penjualan Hisana dalam satu rak. Klik tiketnya, laporannya langsung kebuka. Tiap laporan punya jadwal update sendiri &mdash; lihat label di tiketnya.</p>
 
   <a class="hero-scroll" href="#rail">
     <span>Lihat Laporan</span>
@@ -323,7 +325,7 @@
 <main class="rail-section" id="rail">
   <div class="rail-head">
     <h2>Rak Laporan</h2>
-    <span class="rail-count mono">07 Aktif</span>
+    <span class="rail-count mono">06 Aktif</span>
   </div>
 
   <div class="rail">
@@ -342,7 +344,7 @@
         <div class="ticket-title">Performance Sales per Kacab</div>
         <div class="ticket-desc">Ranking dan breakdown omset per kepala cabang, top gerai, dan tren bulanan Surabaya Raya.</div>
         <div class="tear"></div>
-        <div class="ticket-tags"><span>Kacab</span><span>Gerai</span></div>
+        <div class="ticket-tags"><span class="freq">&#8635; Update harian</span><span>Kacab</span><span>Gerai</span></div>
         <div class="ticket-foot">
           <span class="ticket-stamp stamp-date">Dicetak &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -364,7 +366,7 @@
         <div class="ticket-title">Report Online Hisana</div>
         <div class="ticket-desc">Analisis penjualan channel online: GrabFood, GoFood, ShopeeFood, dan channel digital lainnya.</div>
         <div class="tear"></div>
-        <div class="ticket-tags"><span>GrabFood</span><span>GoFood</span><span>Online</span></div>
+        <div class="ticket-tags"><span class="freq">&#8635; Update bulanan</span><span>GrabFood</span><span>GoFood</span><span>Online</span></div>
         <div class="ticket-foot">
           <span class="ticket-stamp stamp-date">Dicetak &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -386,7 +388,7 @@
         <div class="ticket-title">Tracking Sales</div>
         <div class="ticket-desc">Perbandingan tren penjualan multi-tahun, pertumbuhan gerai, dan analisis performa jangka panjang.</div>
         <div class="tear"></div>
-        <div class="ticket-tags"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+        <div class="ticket-tags"><span class="freq">&#8635; Update harian</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
         <div class="ticket-foot">
           <span class="ticket-stamp stamp-date">Dicetak &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -416,33 +418,12 @@
       </div>
     </a>
 
-    <a href="database-penjualan.html">
-      <div class="ticket" style="--card-accent:var(--gold-deep);" data-index="4">
+
+    <a href="dashboard_cancel_offline.html">
+      <div class="ticket" style="--card-accent:var(--ember-deep);" data-index="4">
         <div class="ticket-accent"></div>
         <div class="ticket-row">
           <span class="ticket-no mono" data-target="05">00</span>
-          <span class="ticket-live">Aktif</span>
-        </div>
-        <div class="ticket-icon">
-          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
-        </div>
-        <div class="ticket-cat">Database Penjualan</div>
-        <div class="ticket-title">Database Penjualan Hisana</div>
-        <div class="ticket-desc">Satu pintu untuk analisa penjualan seluruh gerai dari report POS: naik/turun omzet, pola jam lintas bulan, menu toko, waste lintas bulan, dan kebutuhan stok.</div>
-        <div class="tear"></div>
-        <div class="ticket-tags"><span>Naik/Turun</span><span>Pola Jam</span><span>Menu Toko</span><span>Waste</span></div>
-        <div class="ticket-foot">
-          <span class="ticket-stamp stamp-date">Dicetak &middot; &ndash;</span>
-          <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </div>
-    </a>
-
-    <a href="dashboard_cancel_offline.html">
-      <div class="ticket" style="--card-accent:var(--ember-deep);" data-index="5">
-        <div class="ticket-accent"></div>
-        <div class="ticket-row">
-          <span class="ticket-no mono" data-target="06">00</span>
           <span class="ticket-live">Aktif</span>
         </div>
         <div class="ticket-icon">
@@ -452,7 +433,7 @@
         <div class="ticket-title">Cancel Rate &amp; Offline Hours</div>
         <div class="ticket-desc">Cancel rate dan jam offline outlet per platform: ShopeeFood, GrabFood, dan GoFood.</div>
         <div class="tear"></div>
-        <div class="ticket-tags"><span>Shopee</span><span>Grab</span><span>GoFood</span></div>
+        <div class="ticket-tags"><span class="freq">&#8635; Update mingguan</span><span>Shopee</span><span>Grab</span><span>GoFood</span></div>
         <div class="ticket-foot">
           <span class="ticket-stamp stamp-date">Dicetak &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -461,10 +442,10 @@
     </a>
 
     <a href="Dashboard_Analisa_Performa_167_Gerai.html">
-      <div class="ticket" style="--card-accent:var(--teal);" data-index="6">
+      <div class="ticket" style="--card-accent:var(--teal);" data-index="5">
         <div class="ticket-accent"></div>
         <div class="ticket-row">
-          <span class="ticket-no mono" data-target="07">00</span>
+          <span class="ticket-no mono" data-target="06">00</span>
           <span class="ticket-live">Aktif</span>
         </div>
         <div class="ticket-icon">
@@ -474,7 +455,7 @@
         <div class="ticket-title">Analisa Performa 167 Gerai</div>
         <div class="ticket-desc">Evaluasi &amp; action plan per gerai dan per kacab: tren omzet, COGS, dan profit Januari&ndash;Oktober 2026. Bisa dipresentasikan atau diunduh PDF.</div>
         <div class="tear"></div>
-        <div class="ticket-tags"><span>167 Gerai</span><span>COGS</span><span>Profit</span></div>
+        <div class="ticket-tags"><span class="freq">&#8635; Update bulanan</span><span>167 Gerai</span><span>COGS</span><span>Profit</span></div>
         <div class="ticket-foot">
           <span class="ticket-stamp stamp-date">Dicetak &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>

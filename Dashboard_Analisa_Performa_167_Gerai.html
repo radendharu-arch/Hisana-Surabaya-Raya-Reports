@@ -185,7 +185,7 @@ function chart2(labels, values, o={}){
       g+=`<text x="${cx}" y="${v>=0?base-Math.max(2,h)-5:base+h+13}" text-anchor="middle" font-size="${o.fs||10.5}" font-weight="700" fill="${v<0?o.neg:'#1e3a8a'}">${o.fmt?o.fmt(v):f1(v)}</text>`;
     }
     g+=`<text x="${cx}" y="${H-padB+16}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b">${labels[i]}</text>`;
-    if(o.sub&&o.sub[i]!=null) g+=`<text x="${cx}" y="${H-padB+31}" text-anchor="middle" font-size="10" font-weight="${last?800:600}" fill="${last?'#0f172a':'#94a3b8'}">${String(o.sub[i]).replace('.',',')}%</text>`;
+    if(o.sub&&o.sub[i]!=null) g+=`<text x="${cx}" y="${H-padB+31}" text-anchor="middle" font-size="${last?8.5:7.5}" letter-spacing="-0.2" font-weight="${last?800:600}" fill="${last?'#0f172a':'#94a3b8'}">${String(o.sub[i]).replace('.',',')}%</text>`;
   });
   if(o.noteFrom!=null&&o.noteFrom<n){ const x1=gap+o.noteFrom*(bw+gap), x2=W-gap, mx=(x1+x2)/2;
     g+=`<path d="M${x1} 17 V12 H${x2} V17" fill="none" stroke="#d97706" stroke-width="1.6"/><text x="${mx}" y="8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">${o.noteText||''}</text>`; }
@@ -197,11 +197,11 @@ const fb = v => v==null ? '–' : (v>=1e9 ? (v/1e9).toFixed(2).replace('.',',')+
 const br = s => s.biaya ? `<div class="wr bh"><b>${esc(s.biaya.title)}</b>${s.biaya.labels.map((l,k)=>`<div><i>${l}</i><span>${fb(s.biaya.values[k])}</span><em>${s.biaya.pct[k]==null?'':s.biaya.pct[k].toFixed(1).replace('.',',')+'% omzet'}</em></div>`).join('')}</div>` : '';
 const br2 = s => s.omzet ? `<div class="wr om"><b>${esc(s.omzet.title)}</b>${s.omzet.labels.map((l,k)=>{const g=s.omzet.growth[k];return `<div><i>${l}</i><span>${fb(s.omzet.values[k])}</span><em class="${g==null?'':(g>=0?'up':'dn')}">${g==null?'&nbsp;':(g>=0?'+':'')+g.toFixed(1).replace('.',',')+'% vs bln lalu'}</em></div>`}).join('')}</div>` : '';
 const hd = s => `<div class="hd"><div><h3>${esc(s.title)}</h3><p>${esc(s.sub)}</p></div>${s.badge?`<span class="pill t-${s.badge.tone}">${esc(s.badge.text)}</span>`:''}</div>`;
-const foot = (s,i) => `<div class="foot">Sumber: Dashboard Tracking Sales & Budget Hisana Surabaya Raya · ${i+1}/${TOTAL}</div>`;
+const foot = (s,i) => '';
 const cards = c => `<div class="cards">${c.map(k=>`<div class="kc ${k.tone}"><b>${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join('')}</div>`;
 
 function html(s,i){
-  if(s.t==='cover') return `<div class="slide cover"><span class="pill">${esc(s.tag)}</span><h2>${esc(s.title)}</h2><p>${esc(s.sub)}</p><div class="rule"></div><div class="meta">Disusun 4 November 2026 · Data penjualan s/d 3 November 2026</div></div>`;
+  if(s.t==='cover') return `<div class="slide cover"><span class="pill">${esc(s.tag)}</span><h2>${esc(s.title)}</h2><p>${esc(s.sub)}</p><div class="rule"></div></div>`;
   if(s.t==='area') return `<div class="slide">${hd(s)}${cards(s.cards)}
     <div class="cols"><div class="card" style="width:640px;min-height:372px"><h4>${esc(s.chartTitle)}</h4>${chart(s.labels,s.values,{w:588,h:300,fmt:fmtJt})}</div>
     <div class="card right" style="min-height:372px"><h4>Total Area · November 2026</h4><div class="kpilist">${s.kpis.map(k=>`<div>${esc(k.k)}<b>${esc(k.v)}</b></div>`).join('')}</div></div></div>${foot(s,i)}</div>`;

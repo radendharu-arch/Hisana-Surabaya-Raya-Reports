@@ -346,7 +346,7 @@
         <div class="tear"></div>
         <div class="ticket-tags"><span class="freq">&#8635; Update harian</span><span>Kacab</span><span>Gerai</span></div>
         <div class="ticket-foot">
-          <span class="ticket-stamp stamp-date">Dicetak &middot; &ndash;</span>
+          <span class="ticket-stamp stamp-date">Update &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
       </div>
@@ -368,7 +368,7 @@
         <div class="tear"></div>
         <div class="ticket-tags"><span class="freq">&#8635; Update bulanan</span><span>GrabFood</span><span>GoFood</span><span>Online</span></div>
         <div class="ticket-foot">
-          <span class="ticket-stamp stamp-date">Dicetak &middot; &ndash;</span>
+          <span class="ticket-stamp stamp-date">Update &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
       </div>
@@ -390,7 +390,7 @@
         <div class="tear"></div>
         <div class="ticket-tags"><span class="freq">&#8635; Update harian</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
         <div class="ticket-foot">
-          <span class="ticket-stamp stamp-date">Dicetak &middot; &ndash;</span>
+          <span class="ticket-stamp stamp-date">Update &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
       </div>
@@ -412,7 +412,7 @@
         <div class="tear"></div>
         <div class="ticket-tags"><span class="freq">&#8635; Update bulanan</span><span>PnL</span><span>Finance</span></div>
         <div class="ticket-foot">
-          <span class="ticket-stamp stamp-date">Dicetak &middot; &ndash;</span>
+          <span class="ticket-stamp stamp-date">Update &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
       </div>
@@ -435,7 +435,7 @@
         <div class="tear"></div>
         <div class="ticket-tags"><span class="freq">&#8635; Update mingguan</span><span>Shopee</span><span>Grab</span><span>GoFood</span></div>
         <div class="ticket-foot">
-          <span class="ticket-stamp stamp-date">Dicetak &middot; &ndash;</span>
+          <span class="ticket-stamp stamp-date">Update &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
       </div>
@@ -453,11 +453,11 @@
         </div>
         <div class="ticket-cat">Evaluasi Performa</div>
         <div class="ticket-title">Analisa Performa 167 Gerai</div>
-        <div class="ticket-desc">Evaluasi &amp; action plan per gerai dan per kacab: tren omzet, COGS, dan profit Januari&ndash;Oktober 2026. Bisa dipresentasikan atau diunduh PDF.</div>
+        <div class="ticket-desc">Evaluasi &amp; action plan per gerai dan per kacab: tren omzet, COGS, dan profit dari Januari 2026 sampai bulan terakhir. Bisa dipresentasikan atau diunduh PDF.</div>
         <div class="tear"></div>
         <div class="ticket-tags"><span class="freq">&#8635; Update bulanan</span><span>167 Gerai</span><span>COGS</span><span>Profit</span></div>
         <div class="ticket-foot">
-          <span class="ticket-stamp stamp-date">Dicetak &middot; &ndash;</span>
+          <span class="ticket-stamp stamp-date">Update &middot; &ndash;</span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
       </div>
@@ -495,9 +495,29 @@
 
   // date stamps + footer year
   var dateFmt = new Intl.DateTimeFormat('id-ID', { day:'2-digit', month:'short', year:'numeric' });
-  var todayStr = dateFmt.format(new Date());
-  document.querySelectorAll('.stamp-date').forEach(function(el){
-    el.textContent = 'Dicetak \u00b7 ' + todayStr;
+  // tanggal "Update" = commit terakhir file laporan di GitHub (otomatis, tidak perlu diisi manual)
+  var REPO = 'radendharu-arch/Hisana-Surabaya-Raya-Reports';
+  var rel = new Intl.RelativeTimeFormat('id-ID', { numeric:'auto' });
+  function stampText(iso){
+    var d = new Date(iso), days = Math.round((new Date().setHours(0,0,0,0) - new Date(d).setHours(0,0,0,0)) / 864e5);
+    return 'Update \u00b7 ' + dateFmt.format(d);
+  }
+  function readCache(){ try{ var c = JSON.parse(localStorage.getItem('hisana_upd')||'null'); return c && Date.now()-c.t < 3*36e5 ? c.v : null; }catch(e){ return null; } }
+  function writeCache(v){ try{ localStorage.setItem('hisana_upd', JSON.stringify({t:Date.now(), v:v})); }catch(e){} }
+  var cache = readCache() || {};
+  document.querySelectorAll('.rail > a').forEach(function(a){
+    var el = a.querySelector('.stamp-date'), file = (a.getAttribute('href')||'').split('/').pop();
+    if(!el || !file) return;
+    if(cache[file]){ el.textContent = stampText(cache[file]); return; }
+    fetch('https://api.github.com/repos/' + REPO + '/commits?per_page=1&path=' + encodeURIComponent(file), { headers:{ 'Accept':'application/vnd.github+json' } })
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){
+        var iso = j && j[0] && j[0].commit && j[0].commit.committer && j[0].commit.committer.date;
+        if(!iso) throw 0;
+        cache[file] = iso; writeCache(cache);
+        el.textContent = stampText(iso);
+      })
+      .catch(function(){ el.textContent = 'Update \u00b7 \u2013'; });
   });
   document.getElementById('year').textContent = new Date().getFullYear();
 

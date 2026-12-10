@@ -78,17 +78,18 @@ th{background:#f8f9fb}
 .hq{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#e4e7ee;color:#5b5f68;font-size:10px;font-weight:700;margin-left:5px;cursor:help;vertical-align:middle;line-height:1}
 .sm{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6}.sm li{margin:4px 0}
 @media print{.sb,.menu,.bk{display:none!important}.app{display:block}}
+.kl .sbd,.kl #gk,.kl #gkl{display:none!important}.kl #kt tr{pointer-events:none}
 </style></head><body>
 <div class="app"><aside class="sb noprint"><div class="br"><div class="lgo">H</div><div><b>Hisana</b><span>Surabaya Raya · Gabungan</span></div></div>
 <div class="gt">LAPORAN</div><nav><a href="#s-ringkasan"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Ringkasan</span></a><a href="#s-top"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"></path><path d="M12 10v4M12 17.5v.1"></path></svg><span>Cancel tertinggi</span></a><a href="#s-masalah"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5.5M12 16.5v.1"></path></svg><span>Gerai bermasalah</span></a><a href="#s-tren"><svg viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg><span>Tren mingguan</span></a><a href="#s-kacab"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"></path><path d="M9 21v-6h6v6"></path></svg><span>Per Kacab</span></a><a href="#s-jam"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Jam buka</span></a><a href="#s-toko"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span>Detail gerai</span></a></nav>
-<div class="sbd"><input type="file" id="fi" hidden="" multiple="" accept=".xlsx,.xls,.html"><div class="drop" id="dz" onclick="gate(()=&gt;$('#fi').click())"><b>⬆ Update data</b><div>Klik / drop mapping (.xlsx) atau dashboard platform (.html)</div></div><button class="dlb" onclick="gate(dl)"><b>⬇ Download HTML terbaru</b><div>semua data, siap di-commit</div></button></div></aside><div class="bk" onclick="sbT()"></div>
+<div class="sbd"><input type="file" id="fi" hidden="" multiple="" accept=".xlsx,.xls,.html"><div class="drop" id="dz" onclick="gate(()=&gt;$('#fi').click())"><b>⬆ Update data</b><div>Klik / drop mapping (.xlsx) atau dashboard platform (.html)</div></div><button class="dlb" onclick="gate(dl)"><b>⬇ Download HTML terbaru</b><div>semua data, siap di-commit</div></button><button class="dlb" onclick="kOpen()"><b>⬇ Laporan per Kacab</b><div>HTML per Kacab, siap dikirim</div></button></div></aside><div class="bk" onclick="sbT()"></div>
 <main class="mn"><div class="w top"><button class="menu noprint" onclick="sbT()" aria-label="Menu">☰</button><div><h1>Hisana Surabaya Raya · Gabungan 3 Platform</h1>
 <div class="sub">GoFood · GrabFood · ShopeeFood — cancel rate &amp; jam buka (target 12 jam) per Gerai Internal, semua berdasarkan file mapping</div><div class="sub" id="cov" style="margin-top:4px"></div></div></div>
 <div class="w pull">
 <div class="c noprint fl"><div class="ctl"><b>Periode</b>
 <button onclick="preset('common')">Periode sama (3 platform)</button><button onclick="preset('last7')">7 hari terakhir</button><button onclick="preset('all')">Semua data</button>
 <input type="date" id="rf" onchange="rng()"> – <input type="date" id="rt" onchange="rng()"><span class="mute" id="per"></span></div>
-<div class="ctl" style="margin-top:10px"><b>Platform</b><span id="pl" class="ctl"></span><b style="margin-left:10px">Kacab</b><select id="gk" onchange="fk=this.value;render()"></select><b style="margin-left:10px">Target CR</b><input type="number" id="tg" min="1" max="50" step="0.5" style="width:76px" onchange="setTg(this.value)">%<span data-hq="target"></span></div>
+<div class="ctl" style="margin-top:10px"><b>Platform</b><span id="pl" class="ctl"></span><b style="margin-left:10px" id="gkl">Kacab</b><select id="gk" onchange="fk=this.value;render()"></select><b style="margin-left:10px">Target CR</b><input type="number" id="tg" min="1" max="50" step="0.5" style="width:76px" onchange="setTg(this.value)">%<span data-hq="target"></span></div>
 <div class="mute" id="msg" style="margin-top:6px"></div><div id="pnote"></div></div>
 <a class="an" id="s-ringkasan"></a>
 <div class="c"><h2>Ringkasan otomatis <span class="mute" style="font-weight:400">· dihitung dari filter yang sedang aktif</span></h2><ul id="sumb" class="sm"></ul>
@@ -132,7 +133,7 @@ th{background:#f8f9fb}
 <b>Gerai bermasalah</b> (satu atau lebih): CR ≥ 2× target dengan ≥ 5 order · CR ≥ 2× target selama ≥ 3 hari aktif berturut-turut (hari tanpa order dilewati) · CR naik ≥ 10 pt vs periode lalu (≥ 5 order di kedua periode) · rata-rata jam buka &lt; 10 jam/hari.</div></div>
 </div></main></div>
 <div id="tip"></div>
-<div id="dm" class="ovl" onclick="if(event.target===this)closeD()"><div class="c"><div id="dmb"></div><div style="text-align:right;margin-top:8px"><button onclick="closeD()">Tutup</button></div></div></div>
+<div id="km" class="ovl noprint" onclick="if(event.target===this)this.style.display='none'"><div class="c" style="width:min(520px,100%)" id="kmb"></div></div><div id="dm" class="ovl" onclick="if(event.target===this)closeD()"><div class="c"><div id="dmb"></div><div style="text-align:right;margin-top:8px"><button onclick="closeD()">Tutup</button></div></div></div>
 <div id="gm" class="ovl noprint" style="align-items:center"><div class="c" style="width:min(340px,100%)"><b>Password untuk update data</b><div class="ctl" style="margin-top:10px"><input type="password" id="gp" onkeydown="if(event.key==='Enter')gok()"><button class="p" onclick="gok()">OK</button><button onclick="gx()">Batal</button></div><div id="ge" class="bad" style="margin-top:6px"></div></div></div>
 <script>
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
@@ -172,6 +173,7 @@ function build(){PD={};PL.forEach(P=>PD[P.k]=normPlat(P.k,RAW[P.k]));
  G=[...gm.values()];UN={};PL.forEach(P=>UN[P.k]=Object.values(PD[P.k].stores).filter(s=>!used[P.k].has(s.key)).map(s=>({...s,dates:Object.keys(s.rows).length})));
  UN._conf=conf;UN._noData=noData;
  COV={};PL.forEach(P=>COV[P.k]=new Set(PD[P.k].dates.filter(d=>Object.values(PD[P.k].stores).some(s=>s.rows[d]&&s.rows[d][0]))));
+ if(CFG.cov)PL.forEach(P=>COV[P.k]=new Set(CFG.cov[P.k]||[]));
  ALLD=[...new Set(PL.flatMap(P=>[...COV[P.k]]))].sort()}
 const common=()=>ALLD.filter(d=>PL.every(P=>COV[P.k].has(d)));
 function dates(){return ALLD.filter(d=>d>=rf&&d<=rt)}
@@ -443,5 +445,16 @@ async function gok(){if(!(window.crypto&&crypto.subtle)){$('#ge').textContent='B
 $('#fi').onchange=e=>ingest([...e.target.files]);
 const dz=$('#dz');dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();const fs=[...e.dataTransfer.files];gate(()=>ingest(fs))};
 document.querySelectorAll('[data-hq]').forEach(e=>e.outerHTML=hp(e.dataset.hq));
-build();preset('common');spy();
+/* ---------- laporan per Kacab ---------- */
+const KC=CFG.kc||'';let KL=[];
+function kList(){const m={};G.filter(g=>g.kacab).forEach(g=>m[g.kacab]=(m[g.kacab]||0)+1);return Object.keys(m).sort((a,b)=>a.localeCompare(b)).map(k=>[k,m[k]])}
+function kOpen(){KL=kList();$('#kmb').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">Laporan per Kacab · Gabungan</h2><button onclick="$('#km').style.display='none'">Tutup ✕</button></div><div class="mute" style="margin:6px 0 10px">File HTML interaktif berisi data gerai Kacab itu saja dari 3 platform (tanpa data Kacab lain dan tanpa total wilayah). Semua tanggal ikut terbawa; Kacab bisa pilih periode sendiri.</div>`+KL.map((k,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #e8eaee"><span>${esc(k[0])} <span class="mute">· ${k[1]} gerai</span></span><button onclick="kDl(${i})">⬇ Download</button></div>`).join('')+`<button style="margin-top:12px;width:100%;padding:10px" onclick="kAll()"><b>⬇ Download semua (${KL.length} file)</b></button><div class="mute" id="kms" style="margin-top:8px"></div>`;$('#km').style.display='flex'}
+function kFile(K){return'Laporan_Gabungan_Kacab_'+K.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')+'.html'}
+function kExp(K){const M={},R={},cov={};PL.forEach(P=>{const p=P.k,ms=(MAPS[p]||[]).filter(m=>String(m.k).trim()===K),keys=new Set(ms.map(m=>mapKey(p,m)));M[p]=ms;
+  const src=RAW[p];R[p]={...src,stores:src.stores.filter(s=>keys.has(p==='grab'?(ALIAS_G[nk(s[0])]||nk(s[0])):(ALIAS_S[String(s[0])]||String(s[0]))))};if('hours' in src)R[p].hours={};if('u' in src)R[p].u={};cov[p]=[...COV[p]]});
+ return rep(rep(rep(SRC,'MAPS',JSON.stringify(M)),'RAW',JSON.stringify(R)),'CFG',JSON.stringify({tg:TGT,kc:K,cov})).split('Semua Kacab').join('Total Kacab')}
+function kSave(K){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([kExp(K)],{type:'text/html'}));a.download=kFile(K);document.body.appendChild(a);a.click();a.remove()}
+function kDl(i){const K=KL[i][0];kSave(K);$('#kms').textContent='Terunduh: '+kFile(K)}
+async function kAll(){for(let i=0;i<KL.length;i++){kSave(KL[i][0]);$('#kms').textContent='Mengunduh '+(i+1)+' / '+KL.length+'…';await new Promise(r=>setTimeout(r,700))}$('#kms').textContent='Selesai: '+KL.length+' file terunduh (kalau browser minta izin "download banyak file", klik Izinkan).'}
+build();if(KC){fk=KC;document.body.classList.add('kl');document.title+=' · Kacab '+KC;const h1=$('h1');if(h1)h1.textContent+=' · Kacab '+KC}preset('common');spy();
 </script></body></html>

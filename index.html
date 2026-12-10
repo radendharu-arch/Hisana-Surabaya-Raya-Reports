@@ -275,9 +275,8 @@
 
   .ticket-foot{
     margin-top:18px; padding-top:13px; border-top:1px dashed var(--line-dark);
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    display:flex; align-items:center; justify-content:flex-end; gap:10px;
   }
-  .ticket-stamp{ font-family:'Space Mono', monospace; font-size:.62rem; color:var(--ink); opacity:.45; }
   .cta{
     display:inline-flex; align-items:center; gap:6px;
     font-weight:600; font-size:.86rem; color:var(--card-accent);
@@ -345,7 +344,7 @@
 <main class="rail-section" id="rail">
   <div class="rail-head">
     <h2>Rak Laporan</h2>
-    <span class="rail-count mono">06 Aktif</span>
+    <span class="rail-count mono">07 Aktif</span>
   </div>
 
   <div class="overview">
@@ -376,7 +375,6 @@
         <div class="tear"></div>
         <div class="ticket-tags"><span class="freq f-h">&#8635; Update harian</span><span>Kacab</span><span>Gerai</span></div>
         <div class="ticket-foot">
-          <span></span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
       </div>
@@ -398,7 +396,6 @@
         <div class="tear"></div>
         <div class="ticket-tags"><span class="freq f-m">&#8635; Update bulanan</span><span>GrabFood</span><span>GoFood</span><span>Online</span></div>
         <div class="ticket-foot">
-          <span></span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
       </div>
@@ -420,7 +417,6 @@
         <div class="tear"></div>
         <div class="ticket-tags"><span class="freq f-h">&#8635; Update harian</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
         <div class="ticket-foot">
-          <span></span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
       </div>
@@ -442,7 +438,6 @@
         <div class="tear"></div>
         <div class="ticket-tags"><span class="freq f-m">&#8635; Update bulanan</span><span>PnL</span><span>Finance</span></div>
         <div class="ticket-foot">
-          <span></span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
       </div>
@@ -465,7 +460,6 @@
         <div class="tear"></div>
         <div class="ticket-tags"><span class="freq f-w">&#8635; Update mingguan</span><span>Shopee</span><span>Grab</span><span>GoFood</span></div>
         <div class="ticket-foot">
-          <span></span>
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
       </div>
@@ -487,7 +481,28 @@
         <div class="tear"></div>
         <div class="ticket-tags"><span class="freq f-m">&#8635; Update bulanan</span><span>167 Gerai</span><span>COGS</span><span>Profit</span></div>
         <div class="ticket-foot">
-          <span></span>
+          <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+
+    <a href="Rekap_LIGA_Hisana.html" data-freq="w">
+      <div class="ticket" style="--card-accent:var(--gold);" data-index="6">
+        <div class="ticket-accent"></div>
+        <div class="ticket-row">
+          <span class="ticket-no mono" data-target="07">00</span>
+          <span class="ticket-live">Aktif</span>
+        </div>
+        <div class="ticket-icon">
+          <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+        </div>
+        <div class="ticket-cat">Penilaian Gerai</div>
+        <div class="ticket-title">Rekap LIGA Hisana</div>
+        <div class="ticket-desc">Rekap skor LIGA per gerai dan per kacab: 10 Langkah Pelayanan, Lebih Menarik, Flacky, Pengolahan Ayam, Buka Tutup Gerai, dan Performance.</div>
+        <div class="tear"></div>
+        <div class="ticket-tags"><span class="freq f-w">&#8635; Update mingguan</span><span>LIGA</span><span>Skor</span><span>Kacab</span></div>
+        <div class="ticket-foot">
           <span class="cta">Buka<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </div>
       </div>
@@ -523,7 +538,6 @@
   tick();
   setInterval(tick, 1000);
 
-  // footer year
   // ringkasan jumlah laporan per jadwal + filter
   var cards = [].slice.call(document.querySelectorAll('.rail > a'));
   var cnt = { h:0, w:0, m:0 };
@@ -537,6 +551,7 @@
       cards.forEach(function(a){ a.hidden = !(f === 'all' || a.dataset.freq === f); });
     });
   });
+  // footer year
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // barcode decorative bars

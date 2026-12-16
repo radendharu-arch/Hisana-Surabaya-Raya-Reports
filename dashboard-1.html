@@ -2691,7 +2691,7 @@ function openDetail(name){
   renderDetail();
 }
 function showRed(m){
-  selBulan=m; document.getElementById('fSort').value='rugi'; document.getElementById('fSearch').value='';
+  selBulan=m||null; document.getElementById('fSort').value='rugi'; document.getElementById('fSearch').value='';
   geraiView='scorecard'; goTab('gerai'); statusFilter='s-merah'; syncMpills(); render();
 }
 function ovChip(cur,prev,lbl,kind){
@@ -2743,33 +2743,43 @@ function renderOverview(){
   const pmY=m>1?yr:ly, pmM=m>1?m-1:12, pm=filterRows(pmY,pmM), lm=prevAll.filter(r=>r.bulan_num===m);
   const stat=rows=>{ if(!rows.length) return {np:null,rev:null,mg:null,n:null,g:0}; const t=aggRows(rows); return {np:t.nett_profit,rev:t.revenue,mg:t.revenue?t.nett_profit/t.revenue*100:null,n:rows.filter(r=>r.nett_profit<0).length,g:rows.length}; };
   const C=stat(cur),Pm=stat(pm),Ly=stat(lm), pl=BLNS[pmM]+(pmY===yr?'':' '+pmY), ll=BLNS[m]+' '+ly;
-  const card=(lbl,val,k,kind,cls)=>`<div class="ov-card ${cls||''}"><div class="ov-lbl">${lbl}</div><div class="ov-val">${val}</div>${ovChip(C[k],Pm[k],pl,kind)}${ovChip(C[k],Ly[k],ll,kind)}</div>`;
-  // Akumulasi tahun berjalan, bulan yang sama di dua tahun
-  const cm=commonMonths(yr,ly).filter(b=>b<=m), S=new Set(cm);
-  const Y=stat(all.filter(r=>S.has(r.bulan_num))), YL=stat(prevAll.filter(r=>S.has(r.bulan_num))), yl=rangeLbl(cm);
-  const ytd=cm.length>1?`<div class="ov-panel"><div class="ov-h">Akumulasi ${yl} ${yr} <span>dibanding ${yl} ${ly}</span></div><div class="ov-ytd">
-    <div><span>Net profit</span><b>${fmt(Y.np)}</b>${ovChip(Y.np,YL.np,ly)}</div><div><span>Revenue</span><b>${fmt(Y.rev)}</b>${ovChip(Y.rev,YL.rev,ly)}</div><div><span>Margin</span><b>${Y.mg===null?'—':Y.mg.toFixed(1)+'%'}</b>${ovChip(Y.mg,YL.mg,ly,'ppt')}</div></div></div>`:'';
+  const cm=commonMonths(yr,ly).filter(b=>b<=m), S=new Set(cm), yl=rangeLbl(cm);
+  const full=!selBulan; // Semua Bln: kartu & daftar memakai total semua bulan
+  const months=[...new Set(all.map(r=>r.bulan_num))].sort((a,b)=>a-b);
+  // Total per gerai, label area/kacab dari bulan terakhir
+  const perGerai=rows=>{ const la=latestKacabArea(rows), o=aggBy(rows,['gerai']); return Object.keys(o).map(g=>({...o[g],gerai:g,area:la[g].area,kacab:la[g].kacab})); };
+  const curY=all.filter(r=>S.has(r.bulan_num)), lyY=prevAll.filter(r=>S.has(r.bulan_num));
+  const T=full?perGerai(all):cur, per=full?rangeLbl(months)+' '+yr:BLN[m]+' '+yr;
+  const sumG=rows=>rows.length?stat(perGerai(rows)):stat([]);
+  const X=full?stat(T):C, cmpList=full?[[sumG(curY),sumG(lyY),cm.length?yl+' '+ly:ly]]:[[C,Pm,pl],[C,Ly,ll]];
+  const card=(lbl,val,k,kind,cls)=>`<div class="ov-card ${cls||''}"><div class="ov-lbl">${lbl}</div><div class="ov-val">${val}</div>${cmpList.map(([a,b,l])=>ovChip(a[k],b[k],l,kind)).join('')}</div>`;
+  const trio=(a,b,l)=>`<div class="ov-ytd"><div><span>Net profit</span><b>${fmt(a.np)}</b>${ovChip(a.np,b.np,l)}</div><div><span>Revenue</span><b>${fmt(a.rev)}</b>${ovChip(a.rev,b.rev,l)}</div><div><span>Margin</span><b>${a.mg===null?'—':a.mg.toFixed(1)+'%'}</b>${ovChip(a.mg,b.mg,l,'ppt')}</div></div>`;
+  const ytd=full?`<div class="ov-panel"><div class="ov-h">Bulan terakhir: ${BLN[m]} ${yr} <span>dibanding ${pl}</span></div>${trio(C,Pm,pl)}</div>`
+    :cm.length>1?`<div class="ov-panel"><div class="ov-h">Akumulasi ${yl} ${yr} <span>dibanding ${yl} ${ly}</span></div>${trio(stat(curY),stat(lyY),ly)}</div>`:'';
   const byM=rows=>aggBy(rows,['bulan_num']);
   const A=byM(all),B=byM(prevAll);
   const row=(r,v,sub)=>`<button class="ov-row" data-g="${escAttr(r.gerai)}"><span><b>${r.gerai}</b><small>${r.area} · ${r.kacab}</small></span><span class="neg"><b>${v}</b><small>${sub}</small></span></button>`;
-  const rugi=cur.filter(r=>r.nett_profit<0).sort((a,b)=>a.nett_profit-b.nett_profit);
-  const pmMap=Object.fromEntries(pm.map(r=>[r.gerai,r]));
-  const turun=cur.filter(r=>pmMap[r.gerai]).map(r=>({r,p:pmMap[r.gerai],d:r.nett_profit-pmMap[r.gerai].nett_profit})).filter(x=>x.d<0).sort((a,b)=>a.d-b.d);
-  const n0=cur.filter(r=>r.nett_profit===0&&r.op_profit>0).length, merah=cur.filter(r=>marginSt(r)==='s-merah').length;
+  const rugi=T.filter(r=>r.nett_profit<0).sort((a,b)=>a.nett_profit-b.nett_profit);
+  // Semua Bln: hanya gerai yang masih ada datanya di bulan terakhir, supaya gerai tutup tidak terbaca 'turun'
+  const aktif=new Set(cur.map(r=>r.gerai));
+  const now=full?(curY.length?perGerai(curY).filter(r=>aktif.has(r.gerai)):[]):cur, old=full?(lyY.length?perGerai(lyY):[]):pm, vsL=full?yl+' '+ly:pl;
+  const pmMap=Object.fromEntries(old.map(r=>[r.gerai,r]));
+  const turun=now.filter(r=>pmMap[r.gerai]).map(r=>({r,p:pmMap[r.gerai],d:r.nett_profit-pmMap[r.gerai].nett_profit})).filter(x=>x.d<0).sort((a,b)=>a.d-b.d);
+  const z=(full?all:cur).filter(r=>r.nett_profit===0&&r.op_profit>0), n0=z.length, n0g=new Set(z.map(r=>r.gerai)).size, merah=T.filter(r=>marginSt(r)==='s-merah').length;
   const list=(t,sub,html,empty)=>`<div class="ov-panel"><div class="ov-h">${t} <span>${sub}</span></div>${html||`<div class="ov-none">${empty}</div>`}</div>`;
   box.innerHTML=`
     <div class="ov-cards">
-      ${card('Net profit '+BLN[m]+' '+yr,fmt(C.np),'np','','hero')}
-      ${card('Revenue',fmt(C.rev),'rev')}${card('Margin',C.mg.toFixed(1)+'%','mg','ppt')}${card('Gerai rugi',C.n+' <small>dari '+C.g+'</small>','n','n')}
+      ${card('Net profit '+per,fmt(X.np),'np','','hero')}
+      ${card('Revenue',fmt(X.rev),'rev')}${card('Margin',X.mg.toFixed(1)+'%','mg','ppt')}${card('Gerai rugi',X.n+' <small>dari '+X.g+'</small>','n','n')}
     </div>
-    ${n0?`<div class="ov-note">⚠ ${n0} gerai tercatat nett profit 0 padahal op. profit ada. Kalau aslinya rugi, net profit ${BLNS[m]} sebenarnya lebih rendah.</div>`:''}
+    ${n0?`<div class="ov-note">⚠ ${full?n0+' data bulanan ('+n0g+' gerai)':n0+' gerai'} tercatat nett profit 0 padahal op. profit ada. Kalau aslinya rugi, net profit ${per} sebenarnya lebih rendah.</div>`:''}
     ${ytd}
     <div class="ov-2">${lineChart('np','Net profit per bulan','nett_profit',+yr,m,A,B)}${lineChart('rev','Revenue per bulan','revenue',+yr,m,A,B)}</div>
     <div class="ov-2">
-      ${list('Rugi terbesar',BLNS[m]+' '+yr,rugi.slice(0,5).map(r=>row(r,sRp(r.nett_profit),'margin '+(r.nett_profit/r.revenue*100).toFixed(1).replace('-','−')+'%')).join(''),'Tidak ada gerai rugi bulan ini.')}
-      ${list('Profit turun terbanyak','vs '+pl,turun.slice(0,5).map(x=>row(x.r,sRp(x.d),fmt(x.p.nett_profit)+' → '+fmt(x.r.nett_profit))).join(''),'Tidak ada yang turun, atau belum ada pembanding.')}
+      ${list('Rugi terbesar',per,rugi.slice(0,5).map(r=>row(r,sRp(r.nett_profit),'margin '+(r.nett_profit/r.revenue*100).toFixed(1).replace('-','−')+'%')).join(''),'Tidak ada gerai rugi di periode ini.')}
+      ${list('Profit turun terbanyak','vs '+vsL,turun.slice(0,5).map(x=>row(x.r,sRp(x.d),fmt(x.p.nett_profit)+' → '+fmt(x.r.nett_profit))).join(''),'Tidak ada yang turun, atau belum ada pembanding.')}
     </div>
-    ${merah?`<button class="more-btn" style="width:100%" onclick="showRed(${m})">Lihat ${merah} gerai merah (margin &lt;8%)</button>`:''}`;
+    ${merah?`<button class="more-btn" style="width:100%" onclick="showRed(${selBulan||0})">Lihat ${merah} gerai merah (margin &lt;8%)</button>`:''}`;
   box.querySelectorAll('.ov-row').forEach(b=>b.onclick=()=>openDetail(b.dataset.g));
   box.querySelectorAll('.ov-chart').forEach(p=>readChart(p,m));
 }

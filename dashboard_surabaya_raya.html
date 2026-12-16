@@ -269,7 +269,9 @@ td.hi{color:#1d4ed8!important;font-weight:700}
 
 /* Dot indicator */
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%}
-.dot.g{background:var(--green)}.dot.r{background:var(--red)}
+.dot.g{background:var(--green)}.dot.r{background:var(--red)}.dot.b{background:#94a3b8}
+/* Gerai baru: belum ada data tahun lalu di bulan yang sama */
+.baru{display:table;margin:3px 0 0 26px;padding:1px 7px;border-radius:4px;background:#e2e8f0;color:#334155;font-size:10px;font-weight:700;letter-spacing:.3px;line-height:1.4}
 
 /* Pct bar */
 .pb{display:flex;align-items:center;gap:6px;justify-content:flex-end}
@@ -433,6 +435,7 @@ td.hi{color:#1d4ed8!important;font-weight:700}
   }
   .twrap .cov-table tr>th:first-child{min-width:0!important}
   .twrap .cov-table td.tl:nth-child(3){min-width:0}
+  .twrap .baru{margin-left:0}
   .twrap td .rk{position:absolute;left:9px;top:50%;transform:translateY(-50%);margin:0}
   .twrap .cov-table .cov-total-row td.tl:first-child{padding-left:10px}
 }
@@ -862,6 +865,13 @@ const pc =(p)=>p>=CAPAI?'ok':p>=HAMPIR?'mid':'low';
 const targetJalan=m=>bulanOngoing(m)?lastJunDay/(HARI_BULAN[+m]||30)*100:100;
 const mnames={1:'JANUARI',2:'FEBRUARI',3:'MARET',4:'APRIL',5:'MEI',6:'JUNI',7:'JULI',8:'AGUSTUS',9:'SEPTEMBER',10:'OKTOBER',11:'NOVEMBER',12:'DESEMBER'};
 
+// Gerai BARU = belum punya data 2025 di bulan ini -> tidak dinilai poin, vs LY ditulis "—".
+// Hanya tampilan per gerai; hitungan poin kacab tidak disentuh.
+const adaLY  = s => s.avg_s_25>0;
+const adaLYN = s => s.not_25>0;
+const tandaBaru = s => adaLY(s) ? '' : '<span class="baru">BARU</span>';
+const titikPoin = (ada,yes) => !ada ? ['b','GERAI BARU, belum ada data 2025'] : yes ? ['g','POIN LIGA'] : ['r','NO POIN LIGA'];
+
 function ligaBadge(yes,type){
   if(type==='s'||type==='n')
     return yes?`<span class="lb poin">🏆 POIN LIGA</span>`:`<span class="lb nopoin">✗ NO POIN LIGA</span>`;
@@ -949,22 +959,22 @@ function render(){
     const hb=s.budget>0;
     const pcl=pc(s.pct);
     const fw=Math.min(s.pct,100);
-    const ps=s.avg_s_26>=s.avg_s_25&&s.avg_s_25>0;
-    const pn=s.not_26>=s.not_25&&s.not_25>0;
+    const [psC,psT]=titikPoin(adaLY(s),s.avg_s_26>=s.avg_s_25);
+    const [pnC,pnT]=titikPoin(adaLYN(s),s.not_26>=s.not_25);
     return `<tr>
-      <td class="sname">${rk}${s.store}</td>
+      <td class="sname">${rk}${s.store}${tandaBaru(s)}</td>
       <td class="area">${s.area||'—'}</td>
-      <td class="dvl" style="text-align:center" title="${ps?'POIN LIGA':'NO POIN LIGA'}"><span class="dot ${ps?'g':'r'}"></span></td>
-      <td style="text-align:center" title="${pn?'POIN LIGA':'NO POIN LIGA'}"><span class="dot ${pn?'g':'r'}"></span></td>
-      <td class="num dvl nt">${fR(s.avg_s_25)}</td>
+      <td class="dvl" style="text-align:center" title="${psT}"><span class="dot ${psC}"></span></td>
+      <td style="text-align:center" title="${pnT}"><span class="dot ${pnC}"></span></td>
+      <td class="num dvl nt">${adaLY(s)?fR(s.avg_s_25):'—'}</td>
       <td class="num nt">${fR(s.avg_s_lm)}</td>
       <td class="num hi">${fR(s.avg_s_26)}</td>
-      <td class="num ${sg(s.vs_ly)}">${ss(s.vs_ly)}</td>
+      <td class="num ${adaLY(s)?sg(s.vs_ly):'nt'}">${adaLY(s)?ss(s.vs_ly):'—'}</td>
       <td class="num ${sg(s.vs_lm)}">${ss(s.vs_lm)}</td>
-      <td class="num dvl nt">${fR(s.not_25)}</td>
+      <td class="num dvl nt">${adaLYN(s)?fR(s.not_25):'—'}</td>
       <td class="num nt">${fR(s.not_lm)}</td>
       <td class="num hi">${fR(s.not_26)}</td>
-      <td class="num ${sg(s.not_vs_ly)}">${ss(s.not_vs_ly)}</td>
+      <td class="num ${adaLYN(s)?sg(s.not_vs_ly):'nt'}">${adaLYN(s)?ss(s.not_vs_ly):'—'}</td>
       <td class="num ${sg(s.not_vs_lm)}">${ss(s.not_vs_lm)}</td>
       <td class="num dvl nt">${fR(s.vot_lm,2)}</td>
       <td class="num hi">${fR(s.vot_26,2)}</td>
@@ -1208,8 +1218,8 @@ function renderCoverage() {
   let rows = '';
   allStores.forEach(s => {
     const rank = s.rank;
-    const vsLyS = s.vs_ly >= 0 ? `<span class="pos">+${fI(s.vs_ly)}</span>` : `<span class="neg">${fI(s.vs_ly)}</span>`;
-    const vsLyN = s.not_vs_ly >= 0 ? `<span class="pos">+${s.not_vs_ly}</span>` : `<span class="neg">${s.not_vs_ly}</span>`;
+    const vsLyS = !adaLY(s) ? '<span class="nt">—</span>' : s.vs_ly >= 0 ? `<span class="pos">+${fI(s.vs_ly)}</span>` : `<span class="neg">${fI(s.vs_ly)}</span>`;
+    const vsLyN = !adaLYN(s) ? '<span class="nt">—</span>' : s.not_vs_ly >= 0 ? `<span class="pos">+${s.not_vs_ly}</span>` : `<span class="neg">${s.not_vs_ly}</span>`;
     const pctCls = pc(s.pct);
     const pctW = Math.min(s.pct, 100).toFixed(1);
     const vot26 = s.vot_26 > 0 ? fR(s.vot_26,2) : '—';
@@ -1217,14 +1227,14 @@ function renderCoverage() {
     const rkCls = rank===1?'r1':rank===2?'r2':rank===3?'r3':'rn';
 
     rows += `<tr>
-      <td class="tl"><span class="rk ${rkCls}">${rank}</span>${s.store}</td>
+      <td class="tl"><span class="rk ${rkCls}">${rank}</span>${s.store}${tandaBaru(s)}</td>
       <td class="kcb">${s.kacab}</td>
       <td class="tl" style="font-size:11px;color:#6b7280;font-weight:400">${s.area}</td>
-      <td class="num dvl">${fI(s.avg_s_25)}</td>
+      <td class="num dvl">${adaLY(s)?fI(s.avg_s_25):'—'}</td>
       <td class="num">${fI(s.avg_s_lm)}</td>
       <td class="num hi">${fI(s.avg_s_26)}</td>
       <td class="num">${vsLyS}</td>
-      <td class="num dvl">${s.not_25}</td>
+      <td class="num dvl">${adaLYN(s)?s.not_25:'—'}</td>
       <td class="num">${s.not_lm}</td>
       <td class="num hi">${s.not_26}</td>
       <td class="num">${vsLyN}</td>

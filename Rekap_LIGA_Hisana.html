@@ -44,7 +44,8 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--text);font:13px/1.5 Verdana,"DejaVu Sans",Geneva,sans-serif;border-top:10px solid var(--brand);-webkit-font-smoothing:antialiased}
-.wrap{max-width:1500px;margin:0 auto;padding:20px clamp(16px,2.5vw,40px) 48px}
+.wrap{max-width:1500px;margin:0 auto;padding:12px clamp(14px,2.5vw,40px) 48px}
+.back{display:inline-block;font-size:12px;color:var(--accent-ink);text-decoration:none;padding:4px 0;margin-bottom:4px}.back:hover{text-decoration:underline}
 header.top{display:flex;gap:16px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:12px}
 .kick{color:var(--brand-ink);font-weight:700;font-size:13px}
 h1{font-size:34px;line-height:1.15;margin:2px 0;font-weight:700}
@@ -158,12 +159,14 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .dlg-b{padding:12px 16px 16px;overflow:auto;max-height:calc(100vh - 120px)}
 footer{color:var(--text-3);font-size:12px;margin-top:20px}
 @media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.toolbar .actions{width:100%}.toolbar .actions button{flex:1 1 auto;min-height:44px;padding:7px 6px;font-size:12px}}
 @media (max-width:520px){.kpi .name,.kpi .meta{white-space:normal}.kpi .val{font-size:22px}h1{font-size:23px}.h-sub{font-size:13px}.logo{width:96px}.kick{font-size:11px}.strip{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr))}.strip div{border-bottom:1px solid var(--border)}}
 @media (max-width:900px){.minis{grid-template-columns:minmax(0,1fr)}.bar{position:static}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <a class="back" href="index.html">← Pusat Laporan</a>
   <header class="top">
     <div>
       <div class="kick" id="kick">REKAP LIGA / DASHBOARD PER GERAI</div>
@@ -175,10 +178,10 @@ footer{color:var(--text-3);font-size:12px;margin-top:20px}
   <div class="toolbar">
     <div class="sub" id="srcInfo">Memuat data…</div>
     <div class="actions">
-      <label class="btn btn-primary" for="fileIn">Upload CSV baru</label>
+      <button id="upBtn" class="btn-primary">⬆ Upload CSV</button>
       <input type="file" id="fileIn" accept=".csv,text/csv" hidden="">
       <button id="resetBtn" hidden="">Pakai data bawaan</button>
-      <button id="dlHtmlBtn" title="Unduh file HTML berisi data yang sedang dipakai (perlu password)">⬇ Download HTML terbaru</button>
+      <button id="dlHtmlBtn" title="Unduh file HTML berisi data yang sedang dipakai (perlu password)">⬇ Download HTML</button>
       <button id="themeBtn" title="Ganti tema">Tema</button>
     </div>
   </div>
@@ -270,12 +273,12 @@ footer{color:var(--text-3);font-size:12px;margin-top:20px}
 <dialog id="pwDlg" style="width:min(340px,calc(100vw - 32px))">
   <form id="pwForm" class="dlg-b" method="dialog" style="display:flex;flex-direction:column;gap:10px">
     <h2 style="margin:0;font-size:18px">🔒 Masukkan password</h2>
-    <div class="sub">Untuk download HTML terbaru (data yang sedang dipakai).</div>
+    <div class="sub" id="pwSub"></div>
     <input type="password" id="pwIn" placeholder="Password" autocomplete="off" style="font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 11px;min-height:36px">
     <div id="pwErr" style="color:#d64545;font-size:13px;min-height:1em"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button type="button" id="pwCancel">Batal</button>
-      <button type="submit" class="btn-primary">Download</button>
+      <button type="submit" class="btn-primary">Lanjut</button>
     </div>
   </form>
 </dialog>
@@ -774,13 +777,16 @@ function downloadHTML(){
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([out],{type:"text/html;charset=utf-8"}));
   a.download="Rekap_LIGA_Hisana.html"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
-$("dlHtmlBtn").onclick=()=>{ $("pwIn").value=""; $("pwErr").textContent=""; $("pwDlg").showModal(); $("pwIn").focus(); };
+let pwBuka=false, pwAksi=null;   // sekali isi cukup selama halaman belum ditutup
+function kunci(aksi,teks){ if(pwBuka) return aksi(); pwAksi=aksi; $("pwSub").textContent=teks; $("pwIn").value=""; $("pwErr").textContent=""; $("pwDlg").showModal(); $("pwIn").focus(); }
+$("upBtn").onclick=()=>kunci(()=>$("fileIn").click(),"Untuk upload CSV baru.");
+$("dlHtmlBtn").onclick=()=>kunci(downloadHTML,"Untuk download HTML berisi data yang sedang tampil.");
 $("pwCancel").onclick=()=>$("pwDlg").close();
 $("pwForm").onsubmit=async e=>{
   e.preventDefault();
   if(!(window.crypto&&crypto.subtle)){ $("pwErr").textContent="Browser tidak mendukung cek password (buka lewat GitHub Pages / file lokal)."; return; }
   if(await sha256($("pwIn").value)!==PW_HASH){ $("pwErr").textContent="Password salah."; $("pwIn").select(); return; }
-  $("pwDlg").close(); downloadHTML();
+  pwBuka=true; $("pwDlg").close(); setTimeout(pwAksi,200);
 };
 $("fileIn").onchange=async e=>{
   const file=e.target.files[0]; if(!file) return;

@@ -173,6 +173,7 @@ body{
   line-height:1.1;letter-spacing:-.5px;
 }
 .ksub{font-size:11px;color:var(--tx-muted);margin-top:5px}
+.ksub.tj{font-weight:700;margin-top:2px}
 .krow{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:6px;flex-wrap:wrap}
 .kcmp{font-size:11px;color:var(--tx-muted)}
 .kcmp b{color:var(--tx-muted);font-weight:600}
@@ -331,6 +332,14 @@ td.hi{color:#1d4ed8!important;font-weight:700}
 .cov-sum-label{font-size:10px;font-weight:600;color:var(--tx-muted);letter-spacing:.2px;margin-bottom:4px}
 .cov-sum-val{font-family:'Barlow Condensed';font-size:22px;font-weight:800;color:var(--tx-primary)}
 .cov-sum-sub{font-size:10px;color:var(--tx-muted);margin-top:3px}
+/* Cari gerai */
+.covcari{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-sm);padding:10px 16px;margin-bottom:14px}
+.covcari label{font-size:11px;font-weight:600;color:var(--tx-muted);flex-shrink:0}
+.covcari input{flex:1;min-width:0;max-width:420px;min-height:36px;padding:6px 12px;border:1px solid var(--border2);border-radius:8px;background:var(--surface);font:500 14px 'Barlow',sans-serif;color:var(--tx-primary)}
+.covcari input:focus{outline:2px solid var(--accent2);outline-offset:1px}
+.cov-table td.tl:nth-child(3){min-width:0}
+.cov-table td.kcb{text-align:left;font-size:11.5px;font-weight:600;color:var(--accent)}
+.cov-kosong{padding:28px 16px;text-align:center;color:var(--tx-muted);background:var(--panel);border:1px solid var(--border);border-radius:12px}
 /* ── FOOTER ───────────────────────────────────────────────────── */
 .footer{
   text-align:center;padding:20px;
@@ -342,12 +351,12 @@ td.hi{color:#1d4ed8!important;font-weight:700}
 /* ── CHARTS ──────────────────────────────────────────────────── */
 .chart-grid{
   display:grid;
-  grid-template-columns:1fr 1fr 1fr;
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:16px;
   margin-bottom:20px;
 }
-@media(max-width:1100px){.chart-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.chart-grid{grid-template-columns:1fr}}
+@media(max-width:1100px){.chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.chart-grid{grid-template-columns:minmax(0,1fr)}}
 .chart-panel{
   background:var(--panel);
   border:1px solid var(--border);
@@ -367,7 +376,66 @@ td.hi{color:#1d4ed8!important;font-weight:700}
 ::-webkit-scrollbar-track{background:var(--canvas)}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
 
-@media(max-width:700px){.hdr,.wrap{padding:12px 14px}.kval{font-size:22px}}
+/* ── MOBILE (HP) ──────────────────────────────────────────────── */
+@media(max-width:700px){
+  .wrap{padding:12px 14px}
+  .footer{margin-top:12px;padding:16px 14px 76px}
+  /* Header ringkas: bulan 1 baris, geser samping */
+  .hdr{padding:10px 14px 6px;gap:4px}
+  .badge{width:34px;height:34px;font-size:13px}
+  .brand h1{font-size:17px}
+  .brand p{letter-spacing:.6px;color:rgba(255,255,255,.65)}
+  .mlbl{display:none}
+  .mstrip{width:100%;min-width:0}
+  #mbtns,#kbtns,#abtns,#sbtns{
+    flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;min-width:0;width:100%;position:relative;
+  }
+  #mbtns::-webkit-scrollbar,#kbtns::-webkit-scrollbar,#abtns::-webkit-scrollbar,#sbtns::-webkit-scrollbar{display:none}
+  #mbtns{padding:8px 6px 4px 0}
+  .mbtn,.kbtn{flex:0 0 auto;min-height:44px;font-size:13px;font-family:'Barlow',sans-serif;white-space:nowrap}
+  .mbtn.live::after{font-size:9px}
+  .kbar{padding:10px 12px;gap:6px;margin-bottom:12px}
+  .covcari{flex-direction:column;align-items:stretch;gap:6px;padding:10px 12px;margin-bottom:12px}
+  .covcari input{min-height:44px;max-width:none;flex:none;font-size:16px}
+  .tab-btn{min-height:44px;padding:8px 6px}
+  .notes{display:block;padding:9px 12px;margin-bottom:12px;line-height:1.6}
+  /* KPI 2 kolom */
+  .kgrid,.cov-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kcard,.cov-sum-card{padding:12px 10px 12px 13px}
+  .kval{font-size:22px}
+  .krow{flex-direction:column;align-items:flex-start}
+  .lb{padding:3px 7px;white-space:normal;line-height:1.3}
+  .cov-sum-label,.cov-sum-sub{font-size:11px}
+  .srow{gap:6px}
+  .spill{padding:6px 10px}
+  .chart-panel{padding:14px 12px}
+  .chart-wrap{height:240px}
+  .chart-wrap.tall{height:310px}
+  /* Tabel: nama store & judul kolom tetap terlihat saat digeser */
+  .twrap.tscroll{overflow:auto;max-height:72vh;max-height:72dvh}
+  .twrap table{border-collapse:separate;border-spacing:0}
+  .twrap tbody td{border-bottom:1px solid var(--border)}
+  .twrap tbody tr:last-child td{border-bottom:none}
+  .twrap thead{position:sticky;top:0;z-index:3}
+  .twrap th{font-size:11px;background:var(--surface)}
+  .twrap td{padding:9px 8px}
+  .twrap td:first-child,.twrap tr:first-child>th:first-child{
+    position:sticky;left:0;z-index:2;background:var(--panel);
+    box-shadow:1px 0 0 var(--border);
+  }
+  .twrap tr:first-child>th:first-child{background:var(--surface)}
+  .twrap tbody tr:nth-child(even)>td:first-child{background:#fafbfc}
+  .twrap tbody tr.cov-total-row>td:first-child{background:#f0f4ff}
+  .twrap td.sname,.twrap .cov-table td.tl:first-child{
+    min-width:150px;max-width:150px;white-space:normal;line-height:1.25;font-size:12.5px;
+    position:sticky;padding-left:36px;
+  }
+  .twrap .cov-table tr>th:first-child{min-width:0!important}
+  .twrap .cov-table td.tl:nth-child(3){min-width:0}
+  .twrap td .rk{position:absolute;left:9px;top:50%;transform:translateY(-50%);margin:0}
+  .twrap .cov-table .cov-total-row td.tl:first-child{padding-left:10px}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
@@ -418,18 +486,18 @@ td.hi{color:#1d4ed8!important;font-weight:700}
   <div class="chart-grid" id="chart-grid">
     <div class="chart-panel">
       <div class="chart-title">📈 Tren Penjualan Bulanan <span id="chart-kacab-label">— FERRI</span></div>
-      <div class="chart-sub">Total sales Jan–Juni 2026 vs 2025</div>
-      <div class="chart-wrap"><canvas id="chartTrend" style="box-sizing: border-box; display: block; height: 220px; width: 516px;" width="516" height="220"></canvas></div>
+      <div class="chart-sub" id="trend-sub">Total sales 2026 vs 2025 (Rp)</div>
+      <div class="chart-wrap"><canvas id="chartTrend"></canvas></div>
     </div>
     <div class="chart-panel">
       <div class="chart-title">🏪 Ranking Store — <span id="chart-month-label">DESEMBER 2026</span></div>
       <div class="chart-sub">Total sales per store vs budget (Rp Ribu)</div>
-      <div class="chart-wrap"><canvas id="chartStore" style="box-sizing: border-box; display: block; height: 220px; width: 516px;" width="516" height="220"></canvas></div>
+      <div class="chart-wrap tall"><canvas id="chartStore"></canvas></div>
     </div>
     <div class="chart-panel">
       <div class="chart-title">🎯 Sales 2026 vs 2025 per Store</div>
       <div class="chart-sub">Perbandingan rata-rata harian (Rp Ribu/hari)</div>
-      <div class="chart-wrap"><canvas id="chartCompare" style="box-sizing: border-box; display: block; height: 220px; width: 516px;" width="516" height="220"></canvas></div>
+      <div class="chart-wrap tall"><canvas id="chartCompare"></canvas></div>
     </div>
   </div>
 
@@ -453,13 +521,13 @@ td.hi{color:#1d4ed8!important;font-weight:700}
         </tr>
         <tr>
           <th class="sub dvl">2025</th><th class="sub">LM</th>
-          <th class="sub" style="color:var(--blue2)">2026</th>
+          <th class="sub" style="color:var(--accent2)">2026</th>
           <th class="sub">vs LY</th><th class="sub">vs LM</th>
           <th class="sub dvl">2025</th><th class="sub">LM</th>
-          <th class="sub" style="color:var(--blue2)">2026</th>
+          <th class="sub" style="color:var(--accent2)">2026</th>
           <th class="sub">vs LY</th><th class="sub">vs LM</th>
           <th class="sub dvl">LM</th>
-          <th class="sub" style="color:var(--blue2)">2026</th>
+          <th class="sub" style="color:var(--accent2)">2026</th>
           <th class="sub dvl">Rp Ribu</th>
           <th class="sub">Budget (Rb)</th>
           <th class="sub">% Capai</th>
@@ -648,7 +716,6 @@ td.hi{color:#1d4ed8!important;font-weight:700}
     </tr></tbody>
     </table>
   </div>
-</div>
 
   </div><!-- /tab-panel#tab-kacab -->
 
@@ -662,11 +729,15 @@ td.hi{color:#1d4ed8!important;font-weight:700}
       <span class="klbl">Urutkan</span>
       <div id="sbtns" style="display:flex;flex-wrap:wrap;gap:5px"></div>
     </div>
+    <div class="covcari">
+      <label for="covq">Cari gerai / kacab</label>
+      <input type="search" id="covq" placeholder="mis. MIQDAD atau FERRI" autocomplete="off" oninput="setCari(this.value)">
+    </div>
     <div class="cov-summary-grid" id="cov-summary"></div>
     <div id="cov-content"></div>
   </div><!-- /tab-panel#tab-coverage -->
 
-<!-- /wrap (tab container) -->
+</div><!-- /wrap (tab container) -->
 
 <div class="footer">
   Data Surabaya Raya 2026 &nbsp;·&nbsp; Satuan: <b>Rp Ribu</b> (÷1.000 = Rp Juta) &nbsp;·&nbsp;
@@ -703,9 +774,9 @@ let KACABS=Object.keys(D).sort();
 // halaman dibuka -- jadi dashboard selalu tampil bulan Juni dulu meski datanya sudah
 // sampai Agustus, walau tombol bulan & badge "ONGOING" sudah benar menunjuk ke bulan
 // terbaru. Sekarang defaultnya ikut bulan terakhir yang benar-benar ada datanya di D.
-let cM=+MONTH_NUMS[MONTH_NUMS.length-1]||6,cK='FERRI',cArea='ALL',cSort='pct';
+let cM=+MONTH_NUMS[MONTH_NUMS.length-1]||6,cK=KACABS.includes('FERRI')?'FERRI':(KACABS[0]||''),cArea='ALL',cSort='pct';
 let lastMeiDay=31;
-let lastJunDay=15; // akan diupdate otomatis setiap upload CSV // akan diupdate otomatis setiap upload CSV
+let lastJunDay=15; // akan diupdate otomatis setiap upload CSV
 
 // Footer info
 (function(){
@@ -714,7 +785,30 @@ let lastJunDay=15; // akan diupdate otomatis setiap upload CSV // akan diupdate 
   document.getElementById('fmei').textContent='Data terakhir: '+lastLabel+' 2026, sampai tanggal '+lastJunDay+' ('+lastJunDay+' hari)';
 })();
 
+// Rata-rata VOT bulan lalu: gerai tanpa data LM TIDAK ikut membagi (sama seperti avg_vot 2026).
+// Dulu dihitung 0, jadi rata-rata LM kerendahan dan status bisa salah "LEBIH TINGGI".
+function rataVotLM(stores){
+  const v=stores.filter(s=>s.vot_lm>0).map(s=>s.vot_lm);
+  return v.length?+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(4):0;
+}
+// Rapikan data tersimpan (semua kacab & bulan) saat halaman dibuka
+Object.values(D).forEach(bln=>Object.values(bln).forEach(md=>{
+  if(!md.stores||!md.stores.length) return;
+  md.avg_vot_lm=rataVotLM(md.stores);
+  md.vot_status=md.avg_vot>=md.avg_vot_lm;
+}));
+
 // Build kacab buttons
+// Tampilan HP
+const isHP=()=>!!(window.matchMedia&&window.matchMedia('(max-width:700px)').matches);
+// Bulan terakhir dianggap ongoing HANYA kalau datanya belum sampai akhir bulan
+const HARI_BULAN={1:31,2:28,3:31,4:30,5:31,6:30,7:31,8:31,9:30,10:31,11:30,12:31};
+const bulanOngoing=m=>+m===+MONTH_NUMS[MONTH_NUMS.length-1]&&lastJunDay<(HARI_BULAN[+m]||30);
+// Geser strip tombol supaya pilihan aktif selalu kelihatan (tanpa menggeser halaman)
+function showActive(id){
+  const box=document.getElementById(id), on=box&&box.querySelector('.on');
+  if(on) box.scrollLeft=on.offsetLeft-(box.clientWidth-on.offsetWidth)/2;
+}
 function buildKacabButtons(){
   const kb=document.getElementById('kbtns');
   kb.innerHTML='';
@@ -723,6 +817,7 @@ function buildKacabButtons(){
     b.className='kbtn'+(k===cK?' on':'');
     b.textContent=k; b.onclick=()=>setK(k); kb.appendChild(b);
   });
+  showActive('kbtns');
 }
 buildKacabButtons();
 
@@ -742,24 +837,29 @@ function buildMonthButtons(){
     b.onclick=()=>setM(num);
     mb.appendChild(b);
   });
+  showActive('mbtns');
 }
 buildMonthButtons();
 
 function setM(m){
   cM=m;
   document.querySelectorAll('.mbtn').forEach(b=>b.classList.toggle('on', +b.dataset.month===m));
+  showActive('mbtns');
   render();
   // Re-render coverage jika tab sedang aktif
   if(document.getElementById('tab-coverage').classList.contains('active')) renderCoverage();
 }
-function setK(k){cK=k;document.querySelectorAll('.kbtn').forEach(b=>b.classList.toggle('on',b.textContent===k));render()}
+function setK(k){cK=k;document.querySelectorAll('.kbtn').forEach(b=>b.classList.toggle('on',b.textContent===k));showActive('kbtns');render()}
 
 // Format helpers
 const fR =(n,d=1)=>n===null||n===undefined?'—':n===0?'0':n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
 const fI =(n)=>n===null||n===undefined?'—':n===0?'0':Math.round(n).toLocaleString('id-ID');
 const sg =(v)=>v>0?'pos':v<0?'neg':'nt';
 const ss =(v,d=1)=>v>0?'+'+fR(v,d):fR(v,d);
-const pc =(p)=>p>=90?'ok':p>=60?'mid':'low';
+const CAPAI=100, HAMPIR=70; // batas % budget, dipakai di SEMUA tab & grafik
+const pc =(p)=>p>=CAPAI?'ok':p>=HAMPIR?'mid':'low';
+// Target berjalan: porsi budget yang idealnya sudah tercapai sampai tanggal data terakhir
+const targetJalan=m=>bulanOngoing(m)?lastJunDay/(HARI_BULAN[+m]||30)*100:100;
 const mnames={1:'JANUARI',2:'FEBRUARI',3:'MARET',4:'APRIL',5:'MEI',6:'JUNI',7:'JULI',8:'AGUSTUS',9:'SEPTEMBER',10:'OKTOBER',11:'NOVEMBER',12:'DESEMBER'};
 
 function ligaBadge(yes,type){
@@ -777,7 +877,7 @@ function render(){
   // Data note — bulan lampau dianggap penuh, bulan TERAKHIR (paling baru ada datanya)
   // otomatis dianggap ongoing & pakai lastJunDay (generik untuk bulan manapun)
   const DAYS_IN_MONTH={1:31,2:28,3:31,4:30,5:31,6:30,7:31,8:31,9:30,10:31,11:30,12:31};
-  const isOngoing = String(cM)===String(MONTH_NUMS[MONTH_NUMS.length-1]);
+  const isOngoing = bulanOngoing(cM);
   const noteText = isOngoing
     ? '<b>'+MONTH_ID_FULL[cM]+': data 1\u2013'+lastJunDay+' '+MONTH_ID_FULL[cM]+' 2026 ('+lastJunDay+' hari) \u2014 ongoing 🔴</b>'
     : MONTH_ID_FULL[cM]+': data penuh ('+(DAYS_IN_MONTH[cM]||30)+' hari)';
@@ -799,7 +899,8 @@ function render(){
     <div class="kcard c2">
       <div class="klabel">📊 % Capai Budget</div>
       <div class="kval ${pcC}">${hasBgt?fR(md.pct_capai)+'%':'—'}</div>
-      <div class="krow">${hasBgt?`<span class="lb ${md.pct_capai>=90?'tcapai':'blm'}">${md.pct_capai>=90?'✓ TERCAPAI':'⚠ BLM TERCAPAI'}</span>`:''}</div>
+      <div class="krow">${hasBgt?`<span class="lb ${md.pct_capai>=CAPAI?'tcapai':'blm'}">${md.pct_capai>=CAPAI?'✓ TERCAPAI':'⚠ BLM TERCAPAI'}</span>`:''}</div>
+      ${hasBgt&&isOngoing?`<div class="ksub">Target s/d tgl ${lastJunDay}: <b>${fR(targetJalan(cM))}%</b></div><div class="ksub tj ${md.pct_capai>=targetJalan(cM)?'pos':'neg'}">${md.pct_capai>=targetJalan(cM)?'▲ lebih ':'▼ kurang '}${fR(Math.abs(md.pct_capai-targetJalan(cM)))} poin</div>`:''}
     </div>
     <div class="kcard c3">
       <div class="klabel">📈 Avg Sales / Hari</div>
@@ -831,11 +932,11 @@ function render(){
 
   // STATUS ROW
   const pills=[];
-  if(hasBgt) pills.push(`<div class="spill ${md.pct_capai>=90?'hit':'miss'}">${md.pct_capai>=90?'✅':'⚠'} Budget ${fR(md.pct_capai)}% ${md.pct_capai>=90?'TERCAPAI':'BELUM TERCAPAI'}</div>`);
+  if(hasBgt) pills.push(`<div class="spill ${md.pct_capai>=CAPAI?'hit':'miss'}">${md.pct_capai>=CAPAI?'✅':'⚠'} Budget ${fR(md.pct_capai)}% ${md.pct_capai>=CAPAI?'TERCAPAI':'BELUM TERCAPAI'}</div>`);
   pills.push(`<div class="spill ${md.poin_sales?'hit':'miss'}">🏆 Sales: ${md.poin_sales?'POIN LIGA':'NO POIN LIGA'}</div>`);
   pills.push(`<div class="spill ${md.poin_not?'hit':'miss'}">🏆 NOT: ${md.poin_not?'POIN LIGA':'NO POIN LIGA'}</div>`);
   pills.push(`<div class="spill ${md.vot_status?'hit':'warn'}">💎 VOT: ${md.vot_status?'LEBIH TINGGI VS LM':'LEBIH RENDAH VS LM'}</div>`);
-  pills.push(`<div class="spill info">📅 ${mnames[cM]} 2026${String(cM)===String(MONTH_NUMS[MONTH_NUMS.length-1])?' · ONGOING 🔴':''} · ${cK}</div>`);
+  pills.push(`<div class="spill info">📅 ${mnames[cM]} 2026${bulanOngoing(cM)?' · ONGOING 🔴':''} · ${cK}</div>`);
   document.getElementById('srow').innerHTML=pills.join('');
 
   // TABLE
@@ -906,35 +1007,54 @@ function renderCharts(){
     return Math.round(stores.reduce((s,st)=>s+(st.avg_s_25||0),0) * days) || 0;
   });
 
+  // Bulan ongoing: label tanggal, garis putus-putus, dan catatan supaya tidak dikira sales turun
+  const lastI = MONTH_NUMS.length-1, ongoing = bulanOngoing(lastMonthNum);
+  const trendLabels = MONTH_LABELS.map((l,i)=> ongoing&&i===lastI ? [l,'1–'+lastJunDay] : l);
+  document.getElementById('trend-sub').innerHTML =
+    'Total sales '+MONTH_LABELS[0]+'–'+MONTH_LABELS[lastI]+' 2026 vs 2025'+
+    (ongoing ? '<br>'+MONTH_LABELS[lastI]+' baru '+lastJunDay+' hari, 2025 juga dihitung '+lastJunDay+' hari' : '');
+
   if(chartTrend) chartTrend.destroy();
   chartTrend = new Chart(document.getElementById('chartTrend'),{
     type:'line',
     data:{
-      labels: MONTH_LABELS,
+      labels: trendLabels,
       datasets:[
-        {label:'2026',data:trend26,borderColor:C.blue,backgroundColor:C.blueA,borderWidth:2.5,pointRadius:5,pointHoverRadius:7,fill:true,tension:.35},
-        {label:'2025',data:trend25,borderColor:C.gray,backgroundColor:'transparent',borderWidth:1.5,borderDash:[5,4],pointRadius:3,pointHoverRadius:5,fill:false,tension:.35},
+        {label:'2026',data:trend26,borderColor:C.blue,backgroundColor:C.blueA,borderWidth:2.5,pointRadius:5,pointHoverRadius:7,fill:true,tension:.35,cubicInterpolationMode:'monotone',
+          segment:{borderDash:c=>ongoing&&c.p1DataIndex===lastI?[6,5]:undefined},
+          pointBackgroundColor:trend26.map((_,i)=>ongoing&&i===lastI?'#fff':C.blue)},
+        {label:'2025',data:trend25,borderColor:C.gray,backgroundColor:'transparent',borderWidth:1.5,borderDash:[5,4],pointRadius:3,pointHoverRadius:5,fill:false,tension:.35,cubicInterpolationMode:'monotone'},
       ]
     },
-    options:{...baseOpts(),
+    options:{...baseOpts(),interaction:{mode:'index',intersect:false},
       plugins:{...baseOpts().plugins,
         tooltip:{...baseOpts().plugins.tooltip,
-          callbacks:{label:ctx=>' Rp '+ctx.parsed.y.toLocaleString('id-ID')+' Rb'}
+          callbacks:{
+            title:it=>MONTH_ID_FULL[+MONTH_NUMS[it[0].dataIndex]]+(ongoing&&it[0].dataIndex===lastI?' (1–'+lastJunDay+')':''),
+            label:ctx=>' '+ctx.dataset.label+': Rp '+ctx.parsed.y.toLocaleString('id-ID')+' Rb'+(ctx.datasetIndex===1?' (rata-rata × hari)':''),
+            footer:it=>{
+              const n=it[0].dataIndex,a=trend26[n],b=trend25[n];
+              return b?'Selisih: '+(a>=b?'+':'−')+(Math.abs(a-b)/b*100).toLocaleString('id-ID',{maximumFractionDigits:1})+'%':'';
+            }
+          }
         }
       },
       scales:{
         x:{...baseOpts().scales.x},
-        y:{...baseOpts().scales.y,ticks:{...baseOpts().scales.y.ticks,callback:v=>v>=1000?(v/1000).toFixed(0)+'jt':v+'rb'}},
+        y:{...baseOpts().scales.y,beginAtZero:true,ticks:{...baseOpts().scales.y.ticks,callback:v=>v>=1000?(v/1000).toFixed(0)+'jt':v+'rb'}},
       }
     }
   });
+
+  // Di HP semua nama store ditulis miring, tidak ada yang dilewati
+  const storeTicks = isHP() ? {autoSkip:false,minRotation:60,maxRotation:60} : {};
 
   // ── 2. RANKING STORE ────────────────────────────────────────
   const sorted = [...md.stores].sort((a,b)=>b.total_sales-a.total_sales);
   const storeLabels = sorted.map(s => s.store.length>18 ? s.store.slice(0,17)+'…' : s.store);
   const salesData   = sorted.map(s => s.total_sales);
   const budgetData  = sorted.map(s => s.budget || 0);
-  const barColors   = sorted.map(s => s.pct>=90?'rgba(22,163,74,.8)':s.pct>=60?'rgba(8,145,178,.8)':'rgba(220,38,38,.75)');
+  const barColors   = sorted.map(s => s.pct>=CAPAI?'rgba(22,163,74,.8)':s.pct>=HAMPIR?'rgba(8,145,178,.8)':'rgba(220,38,38,.75)');
 
   if(chartStore) chartStore.destroy();
   chartStore = new Chart(document.getElementById('chartStore'),{
@@ -953,7 +1073,7 @@ function renderCharts(){
         }
       },
       scales:{
-        x:{...baseOpts().scales.x,ticks:{...baseOpts().scales.x.ticks,font:{size:10,family:'Barlow'}}},
+        x:{...baseOpts().scales.x,ticks:{...baseOpts().scales.x.ticks,font:{size:10,family:'Barlow'},...storeTicks}},
         y:{...baseOpts().scales.y,ticks:{...baseOpts().scales.y.ticks,callback:v=>v>=1000?(v/1000).toFixed(0)+'jt':v+'rb'}},
       }
     }
@@ -981,7 +1101,7 @@ function renderCharts(){
         }
       },
       scales:{
-        x:{...baseOpts().scales.x,ticks:{...baseOpts().scales.x.ticks,font:{size:10,family:'Barlow'}}},
+        x:{...baseOpts().scales.x,ticks:{...baseOpts().scales.x.ticks,font:{size:10,family:'Barlow'},...storeTicks}},
         y:{...baseOpts().scales.y,ticks:{...baseOpts().scales.y.ticks,callback:v=>v>=1000?(v/1000).toFixed(0)+'jt':v+'rb'}},
       }
     }
@@ -1002,6 +1122,11 @@ function setArea(area) {
   cArea = area;
   renderCoverage();
 }
+
+// Cari nama gerai atau kacab (spasi ganda / spasi khusus diabaikan)
+let cCari = '';
+const bersih = t => String(t||'').replace(/\s+/g,' ').trim().toUpperCase();
+function setCari(v) { cCari = bersih(v); renderCoverage(); }
 
 function setSort(key) {
   cSort = key;
@@ -1041,7 +1166,7 @@ function renderCoverage() {
     areaList.forEach(a => {
       abHtml += `<button class="kbtn${cArea===a?' on':''}" onclick="setArea('${a}')">${a}</button>`;
     });
-    ab.innerHTML = abHtml;
+    ab.innerHTML = abHtml; showActive('abtns');
   }
 
   // Render tombol urutan
@@ -1051,20 +1176,25 @@ function renderCoverage() {
     SORT_OPTS.forEach(o => {
       sbHtml += `<button class="kbtn${cSort===o.key?' on':''}" onclick="setSort('${o.key}')">${o.label}</button>`;
     });
-    sb.innerHTML = sbHtml;
+    sb.innerHTML = sbHtml; showActive('sbtns');
   }
 
   // Filter berdasarkan area terpilih
-  const allStores = cArea === 'ALL' ? allStoresRaw : allStoresRaw.filter(s => s.area === cArea);
+  const perArea = (cArea === 'ALL' ? allStoresRaw : allStoresRaw.filter(s => s.area === cArea))
+    .sort((a, b) => (b[cSort] || 0) - (a[cSort] || 0));
+  perArea.forEach((s, i) => { s.rank = i + 1; }); // ranking tetap ranking asli walau sedang mencari
+  const allStores = cCari ? perArea.filter(s => bersih(s.store).includes(cCari) || bersih(s.kacab).includes(cCari)) : perArea;
 
   let totalSales = 0, totalBudget = 0;
   allStores.forEach(s => { totalSales += s.total_sales; totalBudget += s.budget; });
 
   const totalStores = allStores.length;
-  const storeHit = allStores.filter(s => s.pct >= 100).length;
+  const storeHit = allStores.filter(s => s.pct >= CAPAI).length;
+  const tJalan = targetJalan(cM), jalan = bulanOngoing(cM);
+  const storeJalan = allStores.filter(s => s.budget > 0 && s.pct >= tJalan).length;
   const globalPct = totalBudget > 0 ? (totalSales / totalBudget * 100).toFixed(1) : '—';
   const hitPct = totalStores > 0 ? (storeHit / totalStores * 100).toFixed(1) : '—';
-  const areaLabel = cArea === 'ALL' ? 'seluruh Surabaya Raya' : cArea;
+  const areaLabel = (cCari ? 'hasil cari · ' : '') + (cArea === 'ALL' ? 'seluruh Surabaya Raya' : cArea);
   const sortLabel = (SORT_OPTS.find(o => o.key === cSort) || SORT_OPTS[0]).label;
 
   // Summary cards
@@ -1072,25 +1202,23 @@ function renderCoverage() {
     <div class="cov-sum-card c0"><div class="cov-sum-label">📦 Total Store</div><div class="cov-sum-val">${totalStores}</div><div class="cov-sum-sub">gerai ${areaLabel} · diurutkan ${sortLabel}</div></div>
     <div class="cov-sum-card c1"><div class="cov-sum-label">💰 Total Sales</div><div class="cov-sum-val">Rp ${fI(totalSales)}</div><div class="cov-sum-sub">Rp Ribu · ${bulan}</div></div>
     <div class="cov-sum-card c2"><div class="cov-sum-label">🎯 Total Budget</div><div class="cov-sum-val">Rp ${fI(totalBudget)}</div><div class="cov-sum-sub">Rp Ribu · ${bulan}</div></div>
-    <div class="cov-sum-card c3"><div class="cov-sum-label">✅ Store ≥100% Budget</div><div class="cov-sum-val">${storeHit} / ${totalStores}</div><div class="cov-sum-sub">Capaian rata-rata ${globalPct}% · ${hitPct}% store hit</div></div>
+    <div class="cov-sum-card c3"><div class="cov-sum-label">✅ Store ≥100% Budget</div><div class="cov-sum-val">${storeHit} / ${totalStores}</div><div class="cov-sum-sub">Capaian total ${globalPct==='—'?globalPct:fR(+globalPct)}% · ${hitPct==='—'?hitPct:fR(+hitPct)}% store hit${jalan?`<br>Target s/d tgl ${lastJunDay}: ${fR(tJalan)}% · <b>${storeJalan} store</b> sudah sesuai`:''}</div></div>
   `;
 
-  // Urutkan semua store berdasarkan kriteria terpilih (desc)
-  allStores.sort((a, b) => (b[cSort] || 0) - (a[cSort] || 0));
-
   let rows = '';
-  allStores.forEach((s, i) => {
-    const rank = i + 1;
+  allStores.forEach(s => {
+    const rank = s.rank;
     const vsLyS = s.vs_ly >= 0 ? `<span class="pos">+${fI(s.vs_ly)}</span>` : `<span class="neg">${fI(s.vs_ly)}</span>`;
     const vsLyN = s.not_vs_ly >= 0 ? `<span class="pos">+${s.not_vs_ly}</span>` : `<span class="neg">${s.not_vs_ly}</span>`;
-    const pctCls = s.pct >= 100 ? 'ok' : s.pct >= 70 ? 'mid' : 'low';
+    const pctCls = pc(s.pct);
     const pctW = Math.min(s.pct, 100).toFixed(1);
-    const vot26 = s.vot_26 > 0 ? s.vot_26.toFixed(2) : '—';
-    const votLm = s.vot_lm > 0 ? s.vot_lm.toFixed(2) : '—';
+    const vot26 = s.vot_26 > 0 ? fR(s.vot_26,2) : '—';
+    const votLm = s.vot_lm > 0 ? fR(s.vot_lm,2) : '—';
     const rkCls = rank===1?'r1':rank===2?'r2':rank===3?'r3':'rn';
 
     rows += `<tr>
       <td class="tl"><span class="rk ${rkCls}">${rank}</span>${s.store}</td>
+      <td class="kcb">${s.kacab}</td>
       <td class="tl" style="font-size:11px;color:#6b7280;font-weight:400">${s.area}</td>
       <td class="num dvl">${fI(s.avg_s_25)}</td>
       <td class="num">${fI(s.avg_s_lm)}</td>
@@ -1104,17 +1232,17 @@ function renderCoverage() {
       <td class="num hi">${vot26}</td>
       <td class="num dvl">${fI(s.total_sales)}</td>
       <td class="num">${fI(s.budget)}</td>
-      <td><div class="cov-bar-wrap"><div class="cov-bar-track"><div class="cov-bar-fill ${pctCls}" style="width:${pctW}%"></div></div><span class="cov-pct ${pctCls}">${s.pct.toFixed(1)}%</span></div></td>
+      <td><div class="cov-bar-wrap"><div class="cov-bar-track"><div class="cov-bar-fill ${pctCls}" style="width:${pctW}%"></div></div><span class="cov-pct ${pctCls}">${fR(s.pct)}%</span></div></td>
     </tr>`;
   });
 
   // Baris total keseluruhan
   const avgSalesAll = totalStores > 0 ? (allStores.reduce((a,s)=>a+s.avg_s_26,0)/totalStores) : 0;
   const avgNotAll   = totalStores > 0 ? (allStores.reduce((a,s)=>a+s.not_26,0)/totalStores) : 0;
-  const gPctCls = Number(globalPct)>=100?'ok':Number(globalPct)>=70?'mid':'low';
-  const totalLabel = cArea === 'ALL' ? 'TOTAL SURABAYA RAYA' : 'TOTAL AREA ' + cArea;
+  const gPctCls = pc(Number(globalPct));
+  const totalLabel = cCari ? 'TOTAL HASIL CARI' : cArea === 'ALL' ? 'TOTAL SURABAYA RAYA' : 'TOTAL AREA ' + cArea;
   rows += `<tr class="cov-total-row">
-    <td class="tl" colspan="2">${totalLabel} (${totalStores} store)</td>
+    <td class="tl" colspan="3">${totalLabel} (${totalStores} store)</td>
     <td class="num dvl" colspan="2"></td>
     <td class="num hi">${fI(avgSalesAll)}</td>
     <td></td>
@@ -1124,16 +1252,21 @@ function renderCoverage() {
     <td class="num dvl"></td><td></td>
     <td class="num dvl">${fI(totalSales)}</td>
     <td class="num">${fI(totalBudget)}</td>
-    <td><div class="cov-bar-wrap"><div class="cov-bar-track"><div class="cov-bar-fill ${gPctCls}" style="width:${Math.min(Number(globalPct),100)}%"></div></div><span class="cov-pct ${gPctCls}">${globalPct}%</span></div></td>
+    <td><div class="cov-bar-wrap"><div class="cov-bar-track"><div class="cov-bar-fill ${gPctCls}" style="width:${Math.min(Number(globalPct),100)}%"></div></div><span class="cov-pct ${gPctCls}">${globalPct==='—'?globalPct:fR(+globalPct)}%</span></div></td>
   </tr>`;
 
   const grpHi = k => cSort === k ? ' style="color:#1e40af;font-weight:800"' : '';
+  if (!totalStores) {
+    document.getElementById('cov-content').innerHTML = '<div class="cov-kosong">Tidak ada gerai yang cocok. Coba nama lain, atau pilih Semua Area.</div>';
+    return;
+  }
   document.getElementById('cov-content').innerHTML = `
     <div class="twrap tscroll">
       <table class="cov-table">
         <thead>
           <tr>
             <th class="tl" rowspan="2" style="min-width:165px">Store</th>
+            <th class="tl" rowspan="2">Kacab</th>
             <th class="tl" rowspan="2">Area</th>
             <th colspan="4" class="grp dvl"${grpHi('avg_s_26')}>Avg Sales (Rp Rb/hari)${cSort==='avg_s_26'?' ▼':''}</th>
             <th colspan="4" class="grp dvl"${grpHi('not_26')}>NOT (Trx/hari)${cSort==='not_26'?' ▼':''}</th>
@@ -1196,6 +1329,12 @@ function renderCoverage() {
 #updater-status.success { background:#14532d; color:#86efac; display:block; }
 #updater-status.error   { background:#7f1d1d; color:#fca5a5; display:block; }
 #updater-status.loading { background:#1e3a5f; color:#93c5fd; display:block; }
+@media(max-width:700px){
+  #updater-panel { right:12px; bottom:12px; min-width:0; max-width:calc(100vw - 24px); }
+  #updater-panel:has(#updater-body.open) { width:300px; }
+  #updater-toggle { min-height:44px; }
+  #csv-label { padding:13px 12px; }
+}
 </style>
 
 <div id="updater-panel">
@@ -1217,6 +1356,11 @@ function renderCoverage() {
 </div>
 
 <script>
+// Di HP panel mulai tertutup supaya tidak menutupi laporan
+if(isHP()){
+  document.getElementById('updater-body').classList.remove('open');
+  document.querySelector('#updater-toggle span:last-child').textContent='▲';
+}
 function toggleUpdater() {
   const body = document.getElementById('updater-body');
   const btn  = document.getElementById('updater-toggle');
@@ -1230,6 +1374,14 @@ function setStatus(msg, type) {
   el.className = 'updater-status ' + type;
   el.style.display = 'block';
 }
+
+// Seret CSV ke kotak upload (sebelumnya cuma bisa klik)
+(function(){
+  const box=document.getElementById('csv-label');
+  ['dragenter','dragover'].forEach(t=>box.addEventListener(t,e=>{e.preventDefault();box.style.borderColor='#0891b2';}));
+  ['dragleave','drop'].forEach(t=>box.addEventListener(t,e=>{e.preventDefault();box.style.borderColor='';}));
+  box.addEventListener('drop',e=>{ if(e.dataTransfer&&e.dataTransfer.files.length) handleCSV({files:e.dataTransfer.files}); });
+})();
 
 function handleCSV(input) {
   const file = input.files[0];
@@ -1285,6 +1437,7 @@ function handleCSV(input) {
       }
       buildKacabButtons();
       render();
+      if (document.getElementById('tab-coverage').classList.contains('active')) renderCoverage();
       // Tampilkan tombol download
       document.getElementById('btn-download').style.display = 'block';
     } catch(err) {
@@ -1525,7 +1678,7 @@ function recalcMei(mei) {
   // saat ada store pindah kacab, supaya tidak balik jadi undefined/"-" di kacab yang tersentuh.
   mei.avg_sales_2025 = +(stores.reduce((a,s) => a + (s.avg_s_25 || 0), 0) / nStores).toFixed(3);
   mei.avg_not_2025   = +(stores.reduce((a,s) => a + (s.not_25 || 0), 0) / nStores).toFixed(3);
-  mei.avg_vot_lm      = +(stores.reduce((a,s) => a + (s.vot_lm || 0), 0) / nStores).toFixed(4);
+  mei.avg_vot_lm      = rataVotLM(stores);
   mei.poin_sales = mei.avg_sales_2025 > 0 && mei.avg_sales >= mei.avg_sales_2025;
   mei.poin_not   = mei.avg_not_2025 > 0 && mei.avg_not >= mei.avg_not_2025;
   mei.vot_status = mei.avg_vot >= mei.avg_vot_lm;
@@ -1790,7 +1943,7 @@ function parseAndUpdate(csvText) {
     if (nStores) {
       mei.avg_sales_2025 = +(updatedStores.reduce((a,s) => a + (s.avg_s_25 || 0), 0) / nStores).toFixed(3);
       mei.avg_not_2025   = +(updatedStores.reduce((a,s) => a + (s.not_25 || 0), 0) / nStores).toFixed(3);
-      mei.avg_vot_lm      = +(updatedStores.reduce((a,s) => a + (s.vot_lm || 0), 0) / nStores).toFixed(4);
+      mei.avg_vot_lm      = rataVotLM(updatedStores);
       mei.poin_sales = mei.avg_sales_2025 > 0 && mei.avg_sales >= mei.avg_sales_2025;
       mei.poin_not   = mei.avg_not_2025 > 0 && mei.avg_not >= mei.avg_not_2025;
       mei.vot_status = mei.avg_vot >= mei.avg_vot_lm;
@@ -1877,6 +2030,12 @@ function downloadUpdatedHTML() {
   // (di-set oleh parseAndUpdate() sebelum tombol download ini bisa diklik), jadi
   // clone otomatis mewarisi label bulan/tanggal terakhir yang sesungguhnya.
 
+  // Hasil download selalu kebuka di tab Kinerja (tab Cakupan dikosongkan, jadi jangan ditinggal aktif)
+  ['kacab','coverage'].forEach(t => {
+    clone.querySelector('#tab-'+t+'-btn').classList.toggle('active', t==='kacab');
+    clone.querySelector('#tab-'+t).classList.toggle('active', t==='kacab');
+  });
+
   // Reset updater panel state di clone
   const csvLabel = clone.querySelector('#csv-label');
   if (csvLabel) csvLabel.textContent = 'Klik atau seret CSV ke sini';
@@ -1891,7 +2050,8 @@ function downloadUpdatedHTML() {
   const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'dashboard_surabaya_raya_2026_' + (MONTH_ID_SHORT[cM]||('bln'+cM)).toLowerCase() + lastJunDay + '.html';
+  const mAkhir = +MONTH_NUMS[MONTH_NUMS.length-1]; // pakai bulan data terakhir, bukan bulan yang lagi dibuka
+  a.download = 'dashboard_surabaya_raya_2026_' + (MONTH_ID_SHORT[mAkhir]||('bln'+mAkhir)).toLowerCase() + lastJunDay + '.html';
   a.click();
   URL.revokeObjectURL(a.href);
 }

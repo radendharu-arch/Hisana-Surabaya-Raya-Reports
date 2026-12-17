@@ -212,7 +212,7 @@ th{background:#f8f9fb}
 <a class="an" id="s-tren"></a><div class="c"><h2>Tren mingguan per Kacab · cancel rate (%)</h2><div class="mute" style="margin-bottom:6px">Minggu Senin–Minggu, memakai semua data (tidak mengikuti filter periode). Angka di header = jumlah hari ada data per platform pada minggu itu.</div><div id="wnote"></div><div class="ov"><table id="wk"></table></div></div>
 <a class="an" id="s-kacab"></a><div class="c"><h2>Per Kacab</h2><div class="mute" style="margin-bottom:8px">Klik baris untuk memfilter ke Kacab itu · klik lagi untuk melepas · Δ CR = selisih dengan periode sebelumnya, hanya untuk platform yang datanya lengkap di kedua periode (lihat catatan di kartu atas)</div><div class="ov"><table id="kt"></table></div></div>
 <a class="an" id="s-jam"></a><h2 class="sh">Jam buka · target 12 jam per hari<span data-hq="jam"></span></h2>
-<div class="mute" style="margin:0 2px 10px">Dihitung maksimal 12 jam per hari. GoFood = 12 jam dikurangi menit tutup di luar jadwal (estimasi). GrabFood = jadwal buka dikurangi offline. ShopeeFood = durasi buka outlet.</div>
+<div class="mute" style="margin:0 2px 10px">Dihitung maksimal 12 jam per hari. GoFood = 12 jam (09.00–21.00) dikurangi waktu tutup yang tercatat di jam itu (estimasi). GrabFood = jadwal buka dikurangi offline. ShopeeFood = durasi buka outlet.</div>
 <div class="g three" id="ocards"></div>
 <a class="an" id="s-toko"></a><div class="c"><h2>Detail per gerai (Gerai Internal)</h2><div class="ctl" style="margin:6px 0 10px"><input id="q" placeholder="Cari gerai / ID / nama platform" oninput="q=this.value;tbl()" style="min-width:240px">
 <div class="fw"><button id="fb" onclick="fT()">⛛ Filter <span id="fn" class="fnb"></span></button><div id="fp" class="fpn" style="display:none"><label>Min. order gerai<span data-hq="minorder"></span><select id="f-mn" onchange="fS()"><option value="0">Semua</option><option value="5">≥ 5</option><option value="10">≥ 10</option><option value="30">≥ 30</option></select></label><label>Cancel rate minimal<select id="f-cr" onchange="fS()"><option value="0">Semua</option><option value="10">≥ 10%</option><option value="20">≥ 20%</option><option value="30">≥ 30%</option></select></label><label>Rata-rata jam buka<select id="f-ho" onchange="fS()"><option value="0">Semua</option><option value="10">&lt; 10 jam</option><option value="12">&lt; 12 jam</option></select></label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="f-cc" onchange="fS()"> Hanya yang ada cancel</label><button onclick="fR()">Reset filter</button></div></div>
@@ -222,7 +222,7 @@ th{background:#f8f9fb}
 <b>Order masuk</b> = order sukses + cancel. GoFood: sukses + cancel; GrabFood &amp; ShopeeFood: semua order di file order/transaksi. <b>Cancel rate</b> = cancel ÷ order masuk.<br>
 <b>Penjualan</b> = nilai order sukses. <b>Nilai cancel (Rp)</b> hanya tersedia di GoFood dan ShopeeFood; GrabFood tidak mencatat nilai cancel.<br>
 <b>Alasan cancel</b> disatukan: Stok habis · Resto tutup · Resto sibuk/lainnya (GoFood: merchant others &amp; high demand) · Lainnya (GoFood: customer batal &amp; sistem; ShopeeFood: driver/logistik; GrabFood: harga salah dll).<br>
-<b>Jam buka</b> dibatasi maksimal 12 jam/hari (target). GoFood: 12 jam − menit tutup di luar jadwal, hari tanpa catatan tutup dianggap buka penuh (estimasi, karena jadwal buka GoFood tidak ada di data). Tanggal yang file jadwal tutupnya belum di-upload tidak dihitung. GrabFood: jadwal buka − menit offline. ShopeeFood: durasi buka outlet.<br>
+<b>Jam buka</b> dibatasi maksimal 12 jam/hari (target). GoFood: 12 jam (09.00–21.00) − waktu tutup yang tercatat di jam itu, tutup berhari-hari dihitung di tiap harinya, hari tanpa catatan tutup dianggap buka penuh (estimasi, karena jadwal buka GoFood tidak ada di data). Tanggal tanpa data jadwal tutup (misalnya Oktober 2026) tidak dihitung. GrabFood: jadwal buka − menit offline. ShopeeFood: durasi buka outlet.<br>
 <b>Perbandingan periode</b> = periode dengan jumlah hari kalender sama persis sebelum periode terpilih. Hanya platform yang punya data lengkap di kedua periode yang dibandingkan; jika tidak lengkap, ditulis "hanya ...".<br>
 <b>Target CR</b> bawaan 10% dan bisa diubah di filter atas; ambang "jauh dari target" = 2× target. <b>CR sisi gerai</b> = (stok habis + resto tutup + resto sibuk) ÷ order masuk.<br>
 <b>Gerai bermasalah</b> · prioritas = minimal 2 dari 4 tanda: CR ≥ 2× target (≥ 10 order dan ≥ 3 cancel) · CR ≥ 2× target selama ≥ 3 hari berturut-turut (hanya hari dengan ≥ 3 order, dan CR periode di atas target) · CR naik ≥ 10 pt vs periode lalu (≥ 10 order di kedua periode, dan CR di atas target) · rata-rata jam buka &lt; 10 jam/hari.<br>
@@ -252,6 +252,10 @@ const isoD=s=>{s=String(s).trim();if(/^\d{4}-\d\d-\d\d$/.test(s))return s;const 
 function fixGo(D){if(D.dates.every(d=>/^\d{4}-/.test(d)))return D;const nd=[...new Set(D.dates.map(isoD).filter(Boolean))].sort();
  D.stores.forEach(s=>{const m={};D.dates.forEach((d,i)=>{const r=s[5][i],k=isoD(d);if(!r||!k)return;const v=Array.from({length:11},(_,j)=>+r[j]||0);m[k]=m[k]?m[k].map((a,j)=>a+v[j]):v});s[5]=nd.map(d=>m[d]||null)});D.dates=nd;return D}
 /* tanggal GoFood yang punya file jadwal tutup; di luar ini = belum ada data, bukan buka penuh */
+/* jam tutup GoFood: catatan dipecah per hari & hanya dihitung di jam target 09.00-21.00 (12 jam); catatan yang tumpang tindih tidak dobel */
+const JB=9*60,JT_=21*60;
+function tutupGo(z){const H={};(z||[]).forEach(q=>{const d=isoD(q[0]),m=/^(\d{1,2}):(\d{2})/.exec(q[1]||'');let sisa=+q[3]||0;if(!d||!sisa)return;let a=m?+m[1]*60+ +m[2]:JB,h=d;while(sisa>0){const e=Math.min(1440,a+sisa),x=Math.max(a,JB),y=Math.min(e,JT_);if(y>x)(H[h]=H[h]||[]).push([x,y]);sisa-=e-a;a=0;h=addDays(h,1)}});
+ const o={};Object.keys(H).forEach(d=>{let n=0,u=-1;H[d].sort((p,q)=>p[0]-q[0]).forEach(([x,y])=>{x=Math.max(x,u);if(y>x){n+=y-x;u=y}});o[d]=n});return o}
 let JOK=new Set();function jtSet(D){let J=D.jt;if(!J){const b=new Set();D.stores.forEach(s=>D.dates.forEach((d,i)=>{const r=s[5][i];if(r&&r[9])b.add(d.slice(0,7))}));J=[...b].map(k=>[k+'-01',k+'-31'])}return new Set(D.dates.filter(d=>J.some(r=>d>=r[0]&&d<=r[1])))}
 let PD={},G=[],UN={},ALLD=[],COV={},rf='',rt='',fk='',q='',minN=0,on=new Set(['go','grab','shopee']),ks={k:'c',d:-1},gs={k:'c',d:-1},gv='c',pf='P';
 
@@ -264,13 +268,13 @@ function normPlat(p,D){const o={dates:D.dates.slice(),stores:{}};
  D.stores.forEach(s=>{const key=p==='grab'?(ALIAS_G[nk(s[0])]||nk(s[0])):(ALIAS_S[String(s[0])]||String(s[0])),rows=p==='go'?s[5]:s[3],name=s[1];const m={};
   D.dates.forEach((d,i)=>{const r=normRow(p,rows[i]);if(r)m[d]=r});
   const ex=o.stores[key];if(ex){Object.entries(m).forEach(([d,r])=>{const e=ex.rows[d];ex.rows[d]=e?e.map((v,i)=>v==null&&r[i]==null?null:i===8?Math.max(v||0,r[i]||0):(v||0)+(r[i]||0)):r});ex.tot=sum(Object.values(ex.rows).map(r=>r[0]))}
-  else o.stores[key]={key,name,rows:m,tot:sum(Object.values(m).map(r=>r[0]))}});return o}
+  else o.stores[key]={key,name,rows:m,tt:p==='go'?tutupGo(s[6]):null,tot:sum(Object.values(m).map(r=>r[0]))}});return o}
 function mapKey(p,m){if(p==='go')return String(m.id).trim();if(p==='shopee'){const i=String(m.id).trim();return ALIAS_S[i]||i}const k=nk(m.e);return ALIAS_G[k]||k}
 function build(){PD={};fixGo(RAW.go);JOK=jtSet(RAW.go);PL.forEach(P=>PD[P.k]=normPlat(P.k,RAW[P.k]));
  const gm=new Map(),used={go:new Set(),grab:new Set(),shopee:new Set()},conf=[],noData=[];
  PL.forEach(P=>(MAPS[P.k]||[]).forEach(m=>{const key=nk(m.i);if(!key)return;let g=gm.get(key);if(!g){g={key,name:String(m.i).trim(),kacab:m.k||'',ext:{},sid:{},mid:{},d:{},po:{}};gm.set(key,g)}
   if(m.k&&g.kacab&&g.kacab!==m.k)conf.push(g.name+': '+g.kacab+' ≠ '+m.k+' ('+pn(P.k)+')');if(!g.kacab)g.kacab=m.k||'';
-  const sk=mapKey(P.k,m);g.ext[P.k]=m.e;g.sid[P.k]=sk;g.mid[P.k]=m.id;g.po[P.k]=!!m.o;used[P.k].add(sk);const st=PD[P.k].stores[sk];g.d[P.k]=st?st.rows:null;if(!st)noData.push(g.name+' ('+pn(P.k)+')')}));
+  const sk=mapKey(P.k,m);g.ext[P.k]=m.e;g.sid[P.k]=sk;g.mid[P.k]=m.id;g.po[P.k]=!!m.o;used[P.k].add(sk);const st=PD[P.k].stores[sk];g.d[P.k]=st?st.rows:null;if(P.k==='go')g.tt=st?st.tt:null;if(!st)noData.push(g.name+' ('+pn(P.k)+')')}));
  G=[...gm.values()];G.forEach(g=>{const p=Object.keys(g.sid);g.off=p.length>0&&p.every(k=>g.po[k]);g.last={};const gd=Object.keys(g.d.go||{}).sort()[0],g0=RAW.go.dates[0];g.mulai=!gd?'9999':span(g0,gd)>60?gd:'';p.forEach(k=>{if(g.po[k])g.last[k]=Object.keys(g.d[k]||{}).filter(d=>g.d[k][d][0]).sort().pop()||''})});UN={};PL.forEach(P=>UN[P.k]=Object.values(PD[P.k].stores).filter(s=>!used[P.k].has(s.key)).map(s=>({...s,dates:Object.keys(s.rows).length})));
  UN._conf=conf;UN._noData=noData;
  COV={};PL.forEach(P=>COV[P.k]=new Set(PD[P.k].dates.filter(d=>Object.values(PD[P.k].stores).some(s=>s.rows[d]&&s.rows[d][0]))));
@@ -287,7 +291,7 @@ function rng(){rf=$('#rf').value||rf;rt=$('#rt').value||rt;render()}
 const z=()=>({n:0,c:0,v:0,vc:0,vcOk:true,r:[0,0,0,0],has:false,om:0,od:0,ol:0,oz:0});
 function acc(o,r){o.n+=r[0];o.c+=r[1];o.v+=r[2];if(r[3]==null)o.vcOk=false;else o.vc+=r[3];for(let i=0;i<4;i++)o.r[i]+=r[4+i]}
 const sumO=(o,x)=>{o.om+=x.om;o.od+=x.od;o.ol+=x.ol;o.oz+=x.oz},hj=o=>o&&o.od?o.om/o.od/60:null,clsO=h=>h==null?'':h>=11?'ok':h>=9?'warn':'bad';
-function openAt(g,p,d){if(!g.sid[p]||(p==='go'&&g.mulai&&d<g.mulai))return null;if(g.po[p]&&d>g.last[p])return null;const rows=g.d[p],r=rows&&rows[d];if(p==='go')return COV.go.has(d)&&JOK.has(d)?(r?r[8]:720):null;return r&&COV[p].has(d)?r[8]:null}
+function openAt(g,p,d){if(!g.sid[p]||(p==='go'&&g.mulai&&d<g.mulai))return null;if(g.po[p]&&d>g.last[p])return null;const rows=g.d[p],r=rows&&rows[d];if(p==='go')return COV.go.has(d)&&JOK.has(d)?720-((g.tt&&g.tt[d])||0):null;return r&&COV[p].has(d)?r[8]:null}
 function calcG(g,D){const out={};PL.forEach(P=>{const o=z(),rows=g.d[P.k];o.has=D.some(d=>COV[P.k].has(d));
   D.forEach(d=>{if(rows&&rows[d])acc(o,rows[d]);const m=openAt(g,P.k,d);if(m!=null){o.om+=m;o.od++;if(m<720)o.ol++;if(m===0)o.oz++}});
   if(P.k==='grab')o.vcOk=false;o.cr=pc(o.c,o.n);out[P.k]=o});return out}
@@ -360,7 +364,7 @@ const GL={ord:'Order masuk = semua pesanan yang diterima gerai, baik yang jadi m
  nilai:'Nilai cancel = total Rupiah pesanan yang batal. GrabFood tidak mencatat nilai ini.',
  delta:'Selisih dibanding periode sebelumnya dengan jumlah hari sama. Panah merah = memburuk, hijau = membaik. "pt" = poin persen (10% menjadi 12% = naik 2 pt).',
  gerai20:'Jumlah gerai dengan CR minimal 2x target dan minimal 5 order. Gerai dengan order sedikit tidak dihitung karena angkanya mudah berfluktuasi.',
- jam:'Jam buka = berapa jam gerai benar-benar buka dalam sehari, dihitung maksimal 12 jam (target). GoFood adalah estimasi: 12 jam dikurangi menit tutup di luar jadwal.',
+ jam:'Jam buka = berapa jam gerai benar-benar buka dalam sehari, dihitung maksimal 12 jam (target). GoFood adalah estimasi: 12 jam (09.00–21.00) dikurangi waktu tutup yang tercatat di jam itu.',
  status:'Status dibanding Target CR yang diatur di filter atas: sesuai target, perlu perhatian (sampai 2x target), atau jauh dari target.',
  masalah:'Prioritas = gerai dengan minimal 2 tanda sekaligus: CR tinggi, CR tinggi berturut-turut, CR memburuk, atau jam buka rendah. Gerai dengan order sedikit tidak ikut. Klik gerai untuk melihat rincian.',
  minorder:'Gerai dengan order sedikit mudah terlihat sangat buruk (mis. 1 batal dari 2 order = 50%). Gunakan filter ini untuk menyembunyikannya.',
@@ -454,11 +458,11 @@ function render(){P_CR=2*TGT;const C=calc(),{D,sel,all,L}=C;
 function togP(k){if(on.has(k)){if(on.size>1)on.delete(k)}else on.add(k);render()}
 
 /* ---------- jam buka ---------- */
-const NOTE_O={go:'estimasi: 12 jam − menit tutup di luar jadwal',grab:'jadwal buka − menit offline',shopee:'durasi buka outlet'};
+const NOTE_O={go:'estimasi: 09.00–21.00 − jam tutup',grab:'jadwal buka − menit offline',shopee:'durasi buka outlet'};
 function ocards(C){const{L,D,PDs}=C;$('#ocards').innerHTML=PL.map(P=>{const t=plTot(L,P.k,D),h=hj(t),has=t.has&&t.od>0,low=L.filter(x=>{const o=x.per[P.k];return o.od&&hj(o)<10}).length,zero=L.filter(x=>{const o=x.per[P.k];return o.od&&o.om===0}).length;
   const dl=C.ok(P.k)&&has?`<div style="font-size:12px;margin-top:2px">${dlt(h,hj(plTot(L,P.k,PDs,'pp')),true,'jam')} <span class="mute">vs ${fd(PDs[0])}–${fd(PDs[PDs.length-1])}</span></div>`:'';
   return`<div class="c pc" style="--cc:${col(P.k)};opacity:${on.has(P.k)?1:.45}"><div style="display:flex;justify-content:space-between"><b>${P.n}</b><span class="mute">${NOTE_O[P.k]}</span></div>
-  ${has?`<div class="kv"><span class="${clsO(h)}">${f(h)} jam</span> <span class="kl">rata-rata buka / hari</span></div><div class="mute">${f(pc(t.od-t.ol,t.od),0)}% hari-gerai buka penuh 12 jam · ${fi(t.ol)} dari ${fi(t.od)} hari-gerai kurang dari 12 jam</div><div class="mute">${low} gerai rata-rata &lt; 10 jam · ${zero} gerai tutup sepanjang periode</div>${dl}`:`<div class="kl" style="margin-top:8px">${P.k==='go'&&t.has?'Belum ada data: file jadwal tutup GoFood belum di-upload untuk periode ini':'Tidak ada data jam buka pada periode ini'}</div>`}${P.k==='go'&&has&&D.some(d=>COV.go.has(d)&&!JOK.has(d))?`<div class="mute">${D.filter(d=>COV.go.has(d)&&!JOK.has(d)).length} hari belum ada file jadwal tutup, tidak dihitung</div>`:''}</div>`}).join('')}
+  ${has?`<div class="kv"><span class="${clsO(h)}">${f(h)} jam</span> <span class="kl">rata-rata buka / hari</span></div><div class="mute">${f(pc(t.od-t.ol,t.od),0)}% hari-gerai buka penuh 12 jam · ${fi(t.ol)} dari ${fi(t.od)} hari-gerai kurang dari 12 jam</div><div class="mute">${low} gerai rata-rata &lt; 10 jam · ${zero} gerai tutup sepanjang periode</div>${dl}`:`<div class="kl" style="margin-top:8px">${P.k==='go'&&t.has?'Tidak ada data jadwal tutup GoFood pada periode ini':'Tidak ada data jam buka pada periode ini'}</div>`}${P.k==='go'&&has&&D.some(d=>COV.go.has(d)&&!JOK.has(d))?`<div class="mute">${D.filter(d=>COV.go.has(d)&&!JOK.has(d)).length} hari tidak ada data jadwal tutup, tidak dihitung</div>`:''}</div>`}).join('')}
 
 /* ---------- gerai bermasalah ---------- */
 let P_CR=20;const P_STREAK=3,P_WORSE=10,P_OPEN=10,P_MINN=5,P_PN=10,P_PC=3,P_PD=3,PF={A:'CR tinggi',B:'CR tinggi berturut-turut',C:'CR memburuk',D:'Jam buka rendah'};
